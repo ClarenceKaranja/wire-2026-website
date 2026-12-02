@@ -1,29 +1,27 @@
 ---
-import Base from '../layouts/Base.astro'
+import Site from '../layouts/Site.astro'
 import Icon from '../components/Icon.astro'
 export const prerender = false
 Astro.response.status = 404
 ---
-<Base title="Page not found" noindex>
+<Site title="Page not found" noindex>
   <section class="container-page py-20 sm:py-28">
     <p class="eyebrow">Error 404</p>
     <h1 class="mt-3 text-4xl font-semibold sm:text-5xl">This page could not be found</h1>
-    <p class="mt-4 max-w-xl text-lg text-ink-soft">
-      The link may be out of date, or the page may have been moved. Most participant information is available from the pages below.
-    </p>
+    <p class="mt-4 max-w-xl text-lg text-ink-soft">The link may be out of date, or the page may have moved. These pages may help.</p>
     <ul class="mt-8 grid max-w-2xl gap-3 sm:grid-cols-2">
       {[
-        ['/', 'Homepage'],
-        ['/agenda', 'Agenda'],
-        ['/participant-information', 'Participant information'],
-        ['/downloads', 'Downloads'],
+        ['/', 'WIRE home'],
+        ['/2026', 'WIRE 2026 · Nairobi'],
+        ['/2026/documents', 'Documents and report'],
+        ['/2027', 'WIRE 2027 · Hong Kong'],
       ].map(([href, label]) => (
         <li>
-          <a href={href} class="flex items-center justify-between border border-line bg-white px-5 py-4 font-display font-medium no-underline hover:border-brand-800">
+          <a href={href} class="flex items-center justify-between rounded-2xl border border-line bg-white px-5 py-4 font-display font-medium no-underline hover:border-ink">
             {label}<Icon name="arrow" class="size-5" />
           </a>
         </li>
       ))}
     </ul>
   </section>
-</Base>
+</Site>

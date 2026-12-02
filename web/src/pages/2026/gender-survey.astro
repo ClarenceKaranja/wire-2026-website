@@ -1,0 +1,121 @@
+---
+export const prerender = true
+// Gender survey results (WIRE 2026). Stable address cited in the final report's Annex C:
+// https://wireforum.org/2026/gender-survey
+import Base from '../../layouts/Base.astro'
+import Icon from '../../components/Icon.astro'
+
+const PDF = '/documents/2026/wire-2026-gender-survey-results.pdf'
+const respondents = [
+  {label: 'Africa', pct: 45},
+  {label: 'Asia', pct: 42},
+  {label: 'Europe', pct: 6},
+  {label: 'Pacific', pct: 3},
+  {label: 'Global or other', pct: 4},
+]
+const roles = [
+  {label: 'Police and rangers', pct: 32},
+  {label: 'Customs and border', pct: 21},
+  {label: 'Prosecutors and judges', pct: 21},
+  {label: 'Environment ministry', pct: 16},
+  {label: 'Policy, NGO and other', pct: 10},
+]
+const findings = [
+  {big: '51%', text: 'Women are a small share of suspects. Half put them under 10%; 55% had handled a case with a woman suspect.'},
+  {big: '34%', text: 'Most women suspects were couriers, but one in six respondents had seen women as organisers or financiers.'},
+  {big: '36%', text: 'Profit drives involvement more than pressure: 36% cite profit; only 9% see women mostly under pressure.'},
+  {big: '56%', text: 'Women are searched less (56%), but by prosecution about half say treatment is the same.'},
+  {big: '48%', text: 'Training on gender in investigations is the top request, chosen by nearly half of respondents.'},
+]
+const differences = [
+  {women: 33, men: 13, text: 'Women respondents are newer: share with under 2 years’ experience.'},
+  {women: 17, men: 0, text: 'Women name barriers men don’t: share saying women are left out of operations.'},
+  {women: 32, men: 13, text: 'Women saw more women organisers (only 19 women answered this question).'},
+  {women: 25, men: 49, text: 'Women less often see equal treatment: share saying women are arrested about as often as men.'},
+]
+---
+<Base title="Gender survey" description="Roles of women and gender dynamics in wildlife and forest crime: results of a survey of 106 practitioners at WIRE 2026.">
+  <section class="container-page pt-14 sm:pt-20">
+    <p class="eyebrow">WIRE 2026 · Gender survey</p>
+    <h1 class="mt-4 max-w-4xl text-[clamp(2.5rem,7vw,5rem)] leading-[0.98] font-medium tracking-[-0.045em]">Roles of women and gender dynamics in wildlife and forest crime</h1>
+    <p class="mt-6 max-w-3xl text-xl leading-snug text-ink-soft">
+      At WIRE 2026, UNODC presented a new study on gender dynamics in the illegal wildlife trade and asked participants about their own experience. 106 practitioners from Africa, Asia and beyond answered the anonymous survey, in English, French and Portuguese.
+    </p>
+    <div class="mt-8 flex flex-wrap items-center gap-4">
+      <a href={PDF} data-astro-prefetch="false" class="btn-primary rounded-full" download><Icon name="download" class="size-4" />Full results <span class="font-normal opacity-85">PDF, 28 pages, 0.4 MB</span></a>
+      <span class="text-sm text-muted">Survey results, November 2026</span>
+    </div>
+  </section>
+
+  <section class="container-page mt-16 grid gap-10 sm:mt-20 lg:grid-cols-3" aria-labelledby="who">
+    <div>
+      <h2 id="who" class="eyebrow">Who answered</h2>
+      <p class="mt-4"><span class="block text-7xl font-light tracking-[-0.04em]">106</span><span class="mt-1 block text-ink-soft">practitioners: 70 men and 36 women. 47 have over 10 years’ experience.</span></p>
+    </div>
+    <div>
+      <h3 class="text-lg font-medium">Region</h3>
+      <ul class="mt-4 space-y-2.5">
+        {respondents.map((r) => (
+          <li class="grid grid-cols-[7.5rem_1fr_2.5rem] items-center gap-3 text-sm">
+            <span class="text-ink-soft">{r.label}</span>
+            <span class="h-2.5 rounded-full bg-acacia" style={`width:${(r.pct / 45) * 100}%`} aria-hidden="true"></span>
+            <span class="text-right font-medium tabular-nums">{r.pct}%</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <h3 class="text-lg font-medium">Role</h3>
+      <ul class="mt-4 space-y-2.5">
+        {roles.map((r) => (
+          <li class="grid grid-cols-[10rem_1fr_2.5rem] items-center gap-3 text-sm">
+            <span class="text-ink-soft">{r.label}</span>
+            <span class="h-2.5 rounded-full bg-brand-700" style={`width:${(r.pct / 32) * 100}%`} aria-hidden="true"></span>
+            <span class="text-right font-medium tabular-nums">{r.pct}%</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="container-page mt-24" aria-labelledby="findings">
+    <h2 id="findings" class="text-4xl font-medium tracking-[-0.03em] sm:text-5xl">Five findings</h2>
+    <ol class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      {findings.map((f, i) => (
+        <li class="flex flex-col rounded-[1.5rem] bg-sand p-6">
+          <span class="text-sm text-muted tabular-nums">0{i + 1}</span>
+          <span class="mt-3 text-5xl font-light tracking-[-0.04em] text-acacia-ink">{f.big}</span>
+          <span class="mt-3 text-[0.95rem] leading-snug">{f.text}</span>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="container-page mt-24" aria-labelledby="differ">
+    <h2 id="differ" class="text-4xl font-medium tracking-[-0.03em] sm:text-5xl">Where women and men differ</h2>
+    <p class="mt-3 text-ink-soft">Answers by gender of the respondent: 70 men, 36 women.</p>
+    <div class="mt-4 flex gap-5 text-sm"><span class="inline-flex items-center gap-2"><span class="size-2.5 rounded-full bg-acacia"></span>Women</span><span class="inline-flex items-center gap-2"><span class="size-2.5 rounded-full bg-[#c08a3e]"></span>Men</span></div>
+    <ul class="mt-8 grid gap-x-12 gap-y-10 md:grid-cols-2">
+      {differences.map((d) => (
+        <li class="border-t border-line pt-5">
+          <p class="text-lg leading-snug">{d.text}</p>
+          <div class="mt-4 space-y-2 text-sm">
+            <div class="grid grid-cols-[4rem_1fr_2.5rem] items-center gap-3"><span class="text-ink-soft">Women</span><span class="h-3 rounded-full bg-acacia" style={`width:${Math.max(d.women, 1)}%`}></span><span class="text-right font-medium tabular-nums">{d.women}%</span></div>
+            <div class="grid grid-cols-[4rem_1fr_2.5rem] items-center gap-3"><span class="text-ink-soft">Men</span><span class="h-3 rounded-full bg-[#c08a3e]" style={`width:${Math.max(d.men, 1)}%`}></span><span class="text-right font-medium tabular-nums">{d.men}%</span></div>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-8 text-sm text-muted">Men value women officers most for searches (30% against 8% of women); women value them most for intelligence work (25% against 14% of men).</p>
+  </section>
+
+  <section class="container-page mt-20">
+    <div class="flex flex-col gap-5 rounded-[1.75rem] bg-acacia p-8 text-white sm:flex-row sm:items-center sm:justify-between sm:p-10">
+      <div>
+        <h2 class="text-2xl font-medium text-white">Read the full results</h2>
+        <p class="mt-2 max-w-xl text-white/80">Every question, the women and men comparison, and answers in respondents’ own words.</p>
+      </div>
+      <a href={PDF} data-astro-prefetch="false" class="glass inline-flex shrink-0 items-center gap-2 self-start rounded-full px-5 py-3 text-sm font-medium text-ink no-underline hover:text-ink sm:self-center" download><Icon name="download" class="size-4" />Download PDF</a>
+    </div>
+  </section>
+</Base>

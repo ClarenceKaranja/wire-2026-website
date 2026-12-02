@@ -4,13 +4,32 @@ import {isValidPreviewToken, PREVIEW_COOKIE} from './lib/preview.server'
 
 const frameAncestors = ["'self'", 'https://*.sanity.studio', PUBLIC_SANITY_STUDIO_URL].filter(Boolean).join(' ')
 
-// Old addresses under renamed pages (see `redirects` in astro.config.mjs).
-// The restricted access meeting timetable was taken down after the event (December 2026).
-const RENAMED: Record<string, string> = {programme: '/agenda', resources: '/downloads', 'ram-timetable': '/'}
+// Old addresses from the single-event site (December 2026: the site became
+// wireforum.org with one section per year). Links already sent out keep working.
+// Keys are the first part of the old path; see also `redirects` in astro.config.mjs.
+// `keepRest` carries the rest of the path over (old album links).
+const MOVED: Record<string, {to: string; keepRest?: boolean}> = {
+  agenda: {to: '/2026/programme'},
+  programme: {to: '/2026/programme'},
+  downloads: {to: '/2026/documents'},
+  resources: {to: '/2026/documents'},
+  gallery: {to: '/2026/gallery', keepRest: true},
+  announcements: {to: '/2026/outcomes'},
+  'participant-information': {to: '/2026'},
+  'ram-timetable': {to: '/2026'},
+}
+
+export const movedTo = (pathname: string): string | undefined => {
+  const [, first, ...rest] = pathname.split('/')
+  const moved = MOVED[first]
+  if (!moved) return undefined
+  const tail = moved.keepRest ? rest.filter(Boolean).join('/') : ''
+  return tail ? `${moved.to}/${tail}` : moved.to
+}
 
 export const onRequest = defineMiddleware(async (context, next) => {
-  const renamed = RENAMED[context.url.pathname.split('/')[1]]
-  if (renamed && !context.isPrerendered) return context.redirect(renamed, 301)
+  const moved = context.isPrerendered ? undefined : movedTo(context.url.pathname)
+  if (moved) return context.redirect(moved, 301)
 
   context.locals.preview = context.isPrerendered ? false : isValidPreviewToken(context.cookies.get(PREVIEW_COOKIE)?.value)
 

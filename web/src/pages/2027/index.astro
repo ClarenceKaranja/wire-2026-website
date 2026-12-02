@@ -1,0 +1,44 @@
+---
+export const prerender = true
+// WIRE 2027 · Hong Kong: the next edition. Details are added here as they are confirmed.
+import Site from '../../layouts/Site.astro'
+import Icon from '../../components/Icon.astro'
+import Photo from '../../components/Photo.astro'
+import {CONTACT_EMAIL, EDITIONS} from '../../lib/editions'
+
+const edition = EDITIONS.find((e) => e.year === '2027')!
+---
+<Site title="WIRE 2027 · Hong Kong" description="The 11th WIRE Forum will be hosted by Hong Kong Customs in 2027. Dates and details to be announced.">
+  <section class="relative isolate overflow-hidden bg-dusk text-white">
+    <Photo name={edition.image} eager decorative class="absolute inset-0 -z-10 size-full object-cover opacity-80" />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-dusk/90 via-dusk/40 to-dusk/20" aria-hidden="true"></div>
+    <div class="container-page pt-28 pb-16 sm:pt-40 sm:pb-24">
+      <p class="text-xs font-medium tracking-[0.2em] text-white/80 uppercase">Next edition · {edition.ordinal} WIRE Forum</p>
+      <h1 class="mt-5 text-[clamp(3.25rem,11vw,7.5rem)] leading-[0.92] font-medium tracking-[-0.05em] text-white">WIRE 2027<span class="text-white/70"> · Hong Kong</span></h1>
+      <p class="mt-6 max-w-2xl text-xl leading-snug text-white/90">Hong Kong Customs announced at the close of WIRE 2026 in Nairobi that it will host the next WIRE Forum.</p>
+    </div>
+  </section>
+  <section class="container-page mt-16 grid gap-6 md:grid-cols-3">
+    {[
+      ['Host', 'Hong Kong Customs'],
+      ['Place', 'Hong Kong, China'],
+      ['Dates', 'To be announced'],
+    ].map(([k, v]) => (
+      <div class="border-t border-ink pt-5"><p class="eyebrow">{k}</p><p class="mt-2 text-2xl font-medium tracking-tight">{v}</p></div>
+    ))}
+  </section>
+  <section class="container-page mt-16" aria-labelledby="invite">
+    <h2 id="invite" class="text-3xl font-medium tracking-[-0.03em] text-forest">An invitation from Hong Kong</h2>
+    <p class="mt-2 max-w-2xl text-ink-soft">Hong Kong Customs invited WIRE 2026 participants to the 11th WIRE Forum at the closing session in Nairobi.</p>
+    <div class="mt-6 aspect-video w-full overflow-hidden rounded-[1.75rem] bg-forest-deep ring-1 ring-forest/10">
+      <iframe class="size-full" src="https://www.youtube-nocookie.com/embed/dEDXueqHNVI?rel=0" title="Invitation to WIRE 2027 from Hong Kong Customs" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+  </section>
+  <section class="container-page mt-16 max-w-3xl">
+    <p class="text-lg text-ink-soft">Dates, the agenda and practical information will be published on this page as they are confirmed. In the meantime, you can read about the last edition or contact the WIRE team.</p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="/2026" class="btn-primary rounded-full">WIRE 2026 · Nairobi<Icon name="arrow" class="size-4" /></a>
+      <a href={`mailto:${CONTACT_EMAIL}`} class="btn-secondary rounded-full"><Icon name="mail" class="size-4" />{CONTACT_EMAIL}</a>
+    </div>
+  </section>
+</Site>
