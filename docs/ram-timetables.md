@@ -1,5 +1,7 @@
 # Restricted access meeting (RAM) timetables
 
+> **Retired (December 2026).** The page and its PDFs were taken down after WIRE 2026. `/ram-timetable` and `/ram-timetable/*` now redirect (301) to the homepage. The schedule stays in Sanity (`ramSchedule`) and the import tool stays here, in case a later edition needs it.
+
 Page: **/ram-timetable** (for example `https://wire2026.netlify.app/ram-timetable`). Participants pick their country or organization and see their meetings by day, with a one-page PDF download at `/ram-timetable/<country>.pdf`. A link such as `/ram-timetable?country=kenya` opens one timetable directly. The page is hidden from search engines but not password-protected: anyone with the link can see every country's timetable.
 
 ## Where the data comes from

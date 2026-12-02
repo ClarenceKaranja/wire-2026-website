@@ -36,7 +36,6 @@ const defaultDay = days.find((d) => d.date === today)?._id ?? days[0]?._id
           <span class="text-muted"> ({fileLabel(translations[0].file.extension)})</span>
         </p>
       )}
-      <a href="/ram-timetable" class="btn-secondary self-start"><Icon name="users" class="size-4" />Your restricted access meetings</a>
       <p class="inline-flex items-center gap-2 text-sm text-muted"><Icon name="clock" class="size-4" />All times are {TZ_LABEL}.</p>
     </div>
     {(page.statusNote || data.lastUpdated) && (
