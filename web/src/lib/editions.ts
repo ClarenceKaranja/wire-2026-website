@@ -2,6 +2,9 @@
 // Phase 1 preview: kept in code. Phase 2 moves this into a Sanity "Edition"
 // document so editors can add a year without a code change.
 
+// Main contact shown across the site. Change it here.
+export const CONTACT_EMAIL = 'unodc-wire@un.org'
+
 export type Edition = {
   year: string
   ordinal: string

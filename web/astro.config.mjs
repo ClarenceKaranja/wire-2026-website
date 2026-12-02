@@ -38,9 +38,14 @@ export default defineConfig({
   // Deeper old paths (/programme/...) are redirected in src/middleware.ts: Astro
   // turns wildcard redirects into rules that Cloudflare rejects as loops.
   redirects: {
-    '/programme': '/agenda',
-    '/resources': '/downloads',
-    '/ram-timetable': '/',
+    '/agenda': '/2026/programme',
+    '/programme': '/2026/programme',
+    '/downloads': '/2026/documents',
+    '/resources': '/2026/documents',
+    '/gallery': '/2026/gallery',
+    '/announcements': '/2026/outcomes',
+    '/participant-information': '/2026',
+    '/ram-timetable': '/2026',
   },
   // The site does not use Astro sessions (no KV store needed on Cloudflare).
   session: false,
