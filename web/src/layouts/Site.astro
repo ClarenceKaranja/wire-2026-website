@@ -31,6 +31,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site)
     {(noindex || preview || __NOINDEX__) && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#eef7f2" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="WIRE" />
     <meta property="og:title" content={pageTitle} />
@@ -94,5 +95,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site)
         </div>
       </div>
     </footer>
+    <button type="button" class="to-top" data-to-top data-magnetic aria-label="Back to top">
+      <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+    </button>
+    <script>
+      import '../scripts/effects'
+    </script>
   </body>
 </html>

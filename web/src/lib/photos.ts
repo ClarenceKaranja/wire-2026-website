@@ -1,10 +1,10 @@
 // Wildlife photos used across the site (Unsplash licence: free to use; credit given on /terms).
-// Files live in public/images/photos/<name>-<width>.webp at 800, 1400 and 2200 px wide,
+// Files live in public/images/photos/<name>-<width>.webp at 800, 1400, 2200 and 3000 px wide (WebP quality 86),
 // made from the originals in C's "WIRE Website/Hero images" folder.
 
 export type PhotoName = keyof typeof PHOTOS
 
-export const PHOTO_WIDTHS = [800, 1400, 2200] as const
+export const PHOTO_WIDTHS = [800, 1400, 2200, 3000] as const
 
 export const PHOTOS = {
   elephants: {alt: 'Two elephants walking through golden grassland', author: 'AJ Robsin', url: 'https://unsplash.com/photos/two-elephants-walking-on-grass-covered-ground-BuQ1RZckYW4', ratio: 1.5},

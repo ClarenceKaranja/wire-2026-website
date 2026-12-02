@@ -14,7 +14,9 @@ const slides: {name: PhotoName; position: string}[] = [
   {name: 'cheetah', position: 'object-[60%_50%]'},
   {name: 'lions', position: 'object-[50%_50%]'},
   {name: 'giraffe', position: 'object-[50%_35%]'},
+  {name: 'elephant', position: 'object-[50%_50%]'},
   {name: 'leopard-branch', position: 'object-[50%_45%]'},
+  {name: 'buffalo', position: 'object-[50%_40%]'},
 ]
 const y = latestHeld.year
 const quick = [
@@ -32,7 +34,7 @@ const pillars = [
 ]
 ---
 <Site overlay tone="savanna">
-  <section class="relative isolate flex min-h-[92svh] items-end overflow-hidden bg-dusk text-white" data-hero>
+  <section class="relative isolate flex min-h-[92svh] touch-pan-y items-end overflow-hidden bg-dusk text-white" data-hero aria-roledescription="carousel" aria-label="Wildlife photographs">
     <div class="absolute inset-0 -z-10" aria-hidden="true">
       {slides.map((s, i) => (
         <div class:list={['hero-slide absolute inset-0', i === 0 && 'is-active']} data-slide={i} data-credit={PHOTOS[s.name].author}>
@@ -64,9 +66,17 @@ const pillars = [
         )}
         <div class="flex items-center gap-4 text-xs text-white/70">
           <span>Photo: <span data-credit-name>{PHOTOS[slides[0].name].author}</span> / Unsplash</span>
-          <span class="flex gap-1.5" aria-hidden="true">
-            {slides.map((_, i) => <span class:list={['hero-dot h-1.5 rounded-full bg-white/40 transition-all duration-500', i === 0 ? 'w-5 bg-white' : 'w-1.5']} data-dot={i}></span>)}
-          </span>
+          <div class="flex items-center gap-1" data-hero-controls>
+            <button type="button" class="hero-arrow" data-hero-prev aria-label="Previous photo"><Icon name="arrow" class="size-4 rotate-180" /></button>
+            <span class="flex items-center">
+              {slides.map((_, i) => (
+                <button type="button" class="group grid h-8 place-items-center px-1" data-dot={i} aria-label={`Show photo ${i + 1} of ${slides.length}`} aria-current={i === 0 ? 'true' : undefined}>
+                  <span class:list={['hero-dot block h-1.5 rounded-full bg-white/45 transition-all duration-500 group-hover:bg-white/80', i === 0 ? 'w-6 !bg-white' : 'w-1.5']}></span>
+                </button>
+              ))}
+            </span>
+            <button type="button" class="hero-arrow" data-hero-next aria-label="Next photo"><Icon name="arrow" class="size-4" /></button>
+          </div>
         </div>
       </div>
     </div>
@@ -89,7 +99,7 @@ const pillars = [
     <ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {quick.map((q) => (
         <li>
-          <a href={q.href} class="group flex h-full items-start gap-4 rounded-[1.25rem] bg-white/80 p-5 no-underline ring-1 ring-forest/8 transition-[background-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_18px_40px_-24px_rgb(11_38_32/0.45)]">
+          <a href={q.href} data-tilt class="group flex h-full items-start gap-4 rounded-[1.25rem] bg-white/80 p-5 no-underline ring-1 ring-forest/8 transition-[background-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_18px_40px_-24px_rgb(11_38_32/0.45)]">
             <span class="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand-100 text-brand-700"><Icon name={q.icon} class="size-5" /></span>
             <span class="min-w-0">
               <span class="flex items-center gap-1.5 font-medium text-ink">{q.title}<Icon name="arrow" class="size-3.5 text-brand-700 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" /></span>
@@ -129,7 +139,7 @@ const pillars = [
       </div>
       <ul class="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
         {pillars.map((p, i) => (
-          <li class="rounded-[1.25rem] bg-white/70 p-6 ring-1 ring-forest/8">
+          <li class="rounded-[1.25rem] bg-white/70 p-6 ring-1 ring-forest/8 transition-shadow duration-300 hover:shadow-[0_18px_40px_-24px_rgb(11_38_32/0.4)]" data-tilt>
             <p class="text-sm text-brand-700 tabular-nums">0{i + 1}</p>
             <h3 class="mt-2 text-xl font-medium text-forest">{p.title}</h3>
             <p class="mt-2 text-ink-soft">{p.text}</p>
@@ -149,36 +159,81 @@ const pillars = [
   </section>
 </Site>
 <style>
-  .hero-slide { opacity: 0; transition: opacity 1.6s ease; }
+  .hero-slide { opacity: 0; transition: opacity 1.4s cubic-bezier(0.4, 0, 0.2, 1); }
   .hero-slide.is-active { opacity: 1; }
-  .hero-slide.is-active img { animation: hero-drift 9s ease-out both; }
-  @keyframes hero-drift { from { transform: scale(1.06); } to { transform: scale(1); } }
+  .hero-slide.is-active img { animation: hero-drift 20s ease-out both; }
+  @keyframes hero-drift { from { transform: scale(1.07); } to { transform: scale(1); } }
+  .hero-arrow { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 9999px; color: #fff; background: rgb(255 255 255 / 0.12); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.25); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); transition: background-color 0.2s, transform 0.2s; }
+  .hero-arrow:hover { background: rgb(255 255 255 / 0.24); }
+  .hero-arrow:active { transform: scale(0.94); }
   @media (prefers-reduced-motion: reduce) {
     .hero-slide { transition: none; }
     .hero-slide.is-active img { animation: none; }
   }
 </style>
 <script>
+  // Hero carousel: arrows, dots, swipe and arrow keys work for everyone. It also moves on by itself
+  // every 18 seconds, pausing while the controls are hovered or focused and in a hidden tab; never under reduced motion.
   const hero = document.querySelector<HTMLElement>('[data-hero]')
   const slides = [...document.querySelectorAll<HTMLElement>('[data-slide]')]
-  const dots = [...document.querySelectorAll<HTMLElement>('[data-dot]')]
+  const dots = [...document.querySelectorAll<HTMLButtonElement>('[data-dot]')]
   const credit = document.querySelector<HTMLElement>('[data-credit-name]')
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  if (hero && slides.length > 1 && !still) {
+  const INTERVAL = 18000
+  if (hero && slides.length > 1) {
     let i = 0
+    let timer: number | undefined
+    let paused = false
     const show = (n: number) => {
+      n = (n + slides.length) % slides.length
+      if (n === i) return
       slides[i].classList.remove('is-active')
-      dots[i]?.classList.remove('w-5', 'bg-white')
-      dots[i]?.classList.add('w-1.5')
+      dots[i]?.removeAttribute('aria-current')
+      dots[i]?.firstElementChild?.classList.replace('w-6', 'w-1.5')
+      dots[i]?.firstElementChild?.classList.remove('!bg-white')
       i = n
       slides[i].classList.add('is-active')
-      dots[i]?.classList.remove('w-1.5')
-      dots[i]?.classList.add('w-5', 'bg-white')
+      dots[i]?.setAttribute('aria-current', 'true')
+      dots[i]?.firstElementChild?.classList.replace('w-1.5', 'w-6')
+      dots[i]?.firstElementChild?.classList.add('!bg-white')
       if (credit) credit.textContent = slides[i].dataset.credit ?? ''
     }
-    // Start rotating only after the first photo is in, so it never competes with it for bandwidth.
-    window.addEventListener('load', () => {
-      setInterval(() => { if (!document.hidden) show((i + 1) % slides.length) }, 7000)
+    const schedule = () => {
+      window.clearTimeout(timer)
+      if (still || paused) return
+      timer = window.setTimeout(() => { if (!document.hidden) show(i + 1); schedule() }, INTERVAL)
+    }
+    const go = (n: number) => { show(n); schedule() }
+    hero.querySelector('[data-hero-prev]')?.addEventListener('click', () => go(i - 1))
+    hero.querySelector('[data-hero-next]')?.addEventListener('click', () => go(i + 1))
+    dots.forEach((d, n) => d.addEventListener('click', () => go(n)))
+    hero.addEventListener('keydown', (e) => {
+      if (!(e.target as HTMLElement).closest('[data-dot],[data-hero-prev],[data-hero-next]')) return
+      if (e.key === 'ArrowLeft') go(i - 1)
+      if (e.key === 'ArrowRight') go(i + 1)
     })
+    // Swipe or drag sideways on the photo.
+    let x0: number | null = null
+    let y0 = 0
+    hero.addEventListener('pointerdown', (e) => {
+      if ((e.target as HTMLElement).closest('a,button')) return
+      x0 = e.clientX; y0 = e.clientY
+    })
+    hero.addEventListener('pointerup', (e) => {
+      if (x0 === null) return
+      const dx = e.clientX - x0, dy = e.clientY - y0
+      x0 = null
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? i + 1 : i - 1)
+    })
+    hero.addEventListener('pointercancel', () => { x0 = null })
+    const pause = (p: boolean) => { paused = p; schedule() }
+    const controls = hero.querySelector<HTMLElement>('[data-hero-controls]')
+    controls?.addEventListener('mouseenter', () => pause(true))
+    controls?.addEventListener('mouseleave', () => pause(false))
+    controls?.addEventListener('focusin', () => pause(true))
+    controls?.addEventListener('focusout', (e) => { if (!controls.contains(e.relatedTarget as Node)) pause(false) })
+    // Start the timer only after the first photo is in, so the others never compete with it for bandwidth.
+    if (document.readyState === 'complete') schedule()
+    else window.addEventListener('load', schedule)
   }
 </script>

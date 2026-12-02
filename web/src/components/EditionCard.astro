@@ -10,7 +10,7 @@ interface Props {
 }
 const {edition: e, summary = false, wide = false} = Astro.props
 ---
-<a href={editionPath(e)} class="group relative isolate block overflow-hidden rounded-[1.75rem] no-underline shadow-[0_30px_60px_-34px_rgb(11_38_32/0.55)] ring-1 ring-black/5">
+<a href={editionPath(e)} data-tilt class="group relative isolate block overflow-hidden rounded-[1.75rem] no-underline shadow-[0_30px_60px_-34px_rgb(11_38_32/0.55)] ring-1 ring-black/5">
   <Photo name={e.image} sizes={wide ? '(min-width: 1280px) 76rem, 100vw' : '(min-width: 768px) 40rem, 100vw'} class:list={['w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]', wide ? 'aspect-[16/7] min-h-72' : 'aspect-[4/3]']} />
   <div class="glass absolute inset-x-3 bottom-3 rounded-[1.25rem] p-5 sm:inset-x-4 sm:bottom-4 sm:p-6 md:right-auto md:max-w-md">
     <p class="text-xs font-medium tracking-[0.14em] text-forest/70 uppercase">{e.status === 'upcoming' ? 'Next edition' : `${e.ordinal} edition · held`}</p>
