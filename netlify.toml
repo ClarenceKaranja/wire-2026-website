@@ -21,13 +21,6 @@
   """
   publish = "dist"
 
-# TEMPORARY (PR #13 only): the deploy preview serves a static snapshot of the
-# redesign from ../preview-site so it can be reviewed at a normal link. It is
-# noindex and never touches wireforum.org. Remove this block and preview-site/
-# before merging.
-[context.deploy-preview]
-  command = "rm -rf dist && cp -r ../preview-site dist && echo 'Static redesign preview'"
-
 [build.environment]
   NODE_VERSION = "22"
 
