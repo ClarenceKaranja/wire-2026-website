@@ -1,0 +1,154 @@
+---
+// Header for the WIRE reference site: a translucent "glass" bar.
+// - overlay: sits over the landing page photo (dark glass, white text),
+//   and turns to light glass once the visitor scrolls past the photo.
+// - edition: inside a year (/2026/...), shows the year switcher and that year's pages.
+import Icon from './Icon.astro'
+import {EDITIONS, editionPath, type Edition} from '../lib/editions'
+interface Props {
+  overlay?: boolean
+  edition?: Edition
+}
+const {overlay = false, edition} = Astro.props
+const path = Astro.url.pathname.replace(/\/$/, '') || '/'
+const main = [
+  {href: '/editions', label: 'Editions'},
+  {href: '/about', label: 'About WIRE'},
+  {href: '/contact', label: 'Contact'},
+]
+const sub = edition
+  ? [
+      {href: `/${edition.year}`, label: 'Overview'},
+      {href: `/${edition.year}/programme`, label: 'Programme'},
+      {href: `/${edition.year}/outcomes`, label: 'Outcomes'},
+      {href: `/${edition.year}/gender-survey`, label: 'Gender survey'},
+      {href: `/${edition.year}/documents`, label: 'Documents'},
+      {href: `/${edition.year}/gallery`, label: 'Gallery'},
+    ]
+  : []
+const isCurrent = (href: string) => path === href
+---
+<header class:list={['site-header sticky top-0 z-40', overlay && 'is-overlay -mb-[4.5rem]']} data-site-header>
+  <div class="glass-bar">
+    <div class="container-page flex h-[4.5rem] items-center justify-between gap-4">
+      <div class="flex min-w-0 items-center gap-3">
+        <a href="/" class="hdr-ink inline-flex min-h-11 items-center text-2xl font-semibold tracking-[-0.03em] no-underline" aria-label="WIRE home">WIRE</a>
+        {edition && (
+          <details class="year-switch relative" data-year-switch>
+            <summary class="hdr-ink glass-pill inline-flex min-h-9 cursor-pointer list-none items-center gap-1.5 rounded-full px-3.5 text-sm font-medium">
+              {edition.year} · {edition.city}
+              <Icon name="chevronDown" class="size-3.5" />
+            </summary>
+            <div class="glass glass-solid absolute left-0 mt-3 w-64 rounded-2xl p-2">
+              <p class="px-3 pt-2 pb-1 text-xs font-medium tracking-[0.12em] text-muted uppercase">Editions</p>
+              <ul>
+                {EDITIONS.map((e) => (
+                  <li>
+                    <a href={editionPath(e)} class:list={['flex items-center justify-between rounded-xl px-3 py-2.5 no-underline hover:bg-black/5', e.year === edition.year ? 'font-semibold text-ink' : 'text-ink-soft']}>
+                      <span>{e.year} · {e.city}</span>
+                      {e.status === 'upcoming' && <span class="text-xs text-muted">Next</span>}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <a href="/" class="mt-1 flex items-center gap-1.5 rounded-xl border-t border-black/5 px-3 py-2.5 text-sm text-brand-700 no-underline hover:bg-black/5">
+                <Icon name="chevronLeft" class="size-3.5" />Main WIRE site
+              </a>
+            </div>
+          </details>
+        )}
+      </div>
+      <nav aria-label="Main" class="hidden md:block">
+        <ul class="flex items-center gap-1">
+          {main.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined} class="hdr-ink hdr-link rounded-full px-3.5 py-2 text-[0.92rem] no-underline">{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <button type="button" class="hdr-ink glass-pill inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-sm font-medium md:hidden" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
+        <Icon name="menu" class="size-4" /><span data-menu-label>Menu</span>
+      </button>
+    </div>
+    {sub.length > 0 && (
+      <nav aria-label={`WIRE ${edition!.year}`} class="border-t border-black/5">
+        <ul class="container-page flex gap-1 overflow-x-auto py-2 [scrollbar-width:none]">
+          {sub.map((item) => (
+            <li class="shrink-0">
+              <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined} class:list={['block rounded-full px-3.5 py-1.5 text-sm no-underline transition-colors', isCurrent(item.href) ? 'bg-ink text-white hover:text-white' : 'text-ink-soft hover:bg-black/5 hover:text-ink']}>
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
+  </div>
+  <nav id="site-menu" aria-label="Main" class="container-page hidden md:hidden" data-menu>
+    <ul class="glass glass-solid mt-2 rounded-2xl p-2">
+      {[{href: '/', label: 'Home'}, ...main].map((item) => (
+        <li><a href={item.href} class="flex items-center justify-between rounded-xl px-4 py-3.5 text-lg font-medium text-ink no-underline hover:bg-black/5">{item.label}<Icon name="chevronRight" class="size-4 text-muted" /></a></li>
+      ))}
+    </ul>
+  </nav>
+</header>
+<style>
+  .glass-bar {
+    background: rgb(255 255 255 / 0.72);
+    border-bottom: 1px solid rgb(0 0 0 / 0.06);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+    transition: background-color 0.35s ease, border-color 0.35s ease;
+  }
+  .hdr-ink { color: var(--color-ink); }
+  .hdr-link:hover, .hdr-link[aria-current='page'] { background: rgb(0 0 0 / 0.05); color: var(--color-ink); }
+  .glass-pill { background: rgb(0 0 0 / 0.05); transition: background-color 0.2s ease; }
+  .glass-pill:hover { background: rgb(0 0 0 / 0.09); }
+  .year-switch summary::-webkit-details-marker { display: none; }
+
+  /* Over the landing photo: dark, see-through glass with white text. */
+  .is-overlay:not(.is-scrolled) .glass-bar { background: rgb(20 17 13 / 0.18); border-color: rgb(255 255 255 / 0.14); }
+  .is-overlay:not(.is-scrolled) .hdr-ink { color: #fff; }
+  .is-overlay:not(.is-scrolled) .hdr-link:hover { background: rgb(255 255 255 / 0.14); color: #fff; }
+  .is-overlay:not(.is-scrolled) .glass-pill { background: rgb(255 255 255 / 0.16); }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass-bar { background: rgb(255 255 255 / 0.97); }
+    .is-overlay:not(.is-scrolled) .glass-bar { background: rgb(20 17 13 / 0.6); }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .glass-bar { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .is-overlay:not(.is-scrolled) .glass-bar { background: var(--color-dusk); }
+  }
+</style>
+<script>
+  const header = document.querySelector<HTMLElement>('[data-site-header]')
+  if (header?.classList.contains('is-overlay')) {
+    const update = () => header.classList.toggle('is-scrolled', window.scrollY > window.innerHeight * 0.55)
+    update()
+    window.addEventListener('scroll', update, {passive: true})
+  }
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]')
+  const menu = document.querySelector<HTMLElement>('[data-menu]')
+  const label = document.querySelector<HTMLElement>('[data-menu-label]')
+  const setOpen = (open: boolean) => {
+    toggle?.setAttribute('aria-expanded', String(open))
+    menu?.classList.toggle('hidden', !open)
+    header?.classList.toggle('is-scrolled', open || window.scrollY > window.innerHeight * 0.55)
+    if (label) label.textContent = open ? 'Close' : 'Menu'
+  }
+  toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'))
+  const sw = document.querySelector<HTMLDetailsElement>('[data-year-switch]')
+  document.addEventListener('click', (e) => {
+    if (sw?.open && !sw.contains(e.target as Node)) sw.open = false
+  })
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return
+    if (sw?.open) sw.open = false
+    if (toggle?.getAttribute('aria-expanded') === 'true') {
+      setOpen(false)
+      toggle.focus()
+    }
+  })
+</script>

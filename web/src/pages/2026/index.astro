@@ -1,0 +1,152 @@
+---
+// WIRE 2026 · Nairobi: the edition overview (what happened and what came out of it).
+import Site from '../../layouts/Site.astro'
+import Icon from '../../components/Icon.astro'
+import {EDITIONS, editionDates, nextEdition, WIRE_2026} from '../../lib/editions'
+
+const edition = EDITIONS.find((e) => e.year === '2026')!
+const takeaways = [
+  'WIRE has matured into a global benchmark for cooperation: one of the few places where counterparts review active cases and agree on next steps.',
+  'Emerging threats, including non-CITES species, live animals, invertebrates and marine trafficking, need new tools, legislative reform and stronger cooperation.',
+  'Structured bilateral and multilateral restricted access meetings are deepening operational cooperation on cases, mutual legal assistance and seizures.',
+  'Early prosecutor engagement, strong legal frameworks and inter-agency coordination are key to successful prosecutions.',
+  'Trafficking is becoming more fragmented, digital and financially sophisticated, calling for closer work with the private sector and financial institutions.',
+]
+const explore = [
+  {href: '/2026/programme', title: 'Programme', text: 'Four days of sessions, as held'},
+  {href: '/2026/outcomes', title: 'Outcomes', text: 'Final report, evaluation and next steps'},
+  {href: '/2026/gender-survey', title: 'Gender survey', text: 'Roles of women in wildlife and forest crime: 106 practitioners'},
+  {href: '/2026/documents', title: 'Documents', text: 'Report in English, French and Portuguese, agenda and notes'},
+  {href: '/2026/gallery', title: 'Gallery', text: 'Photographs from Nairobi'},
+]
+const ringC = 2 * Math.PI * 42
+const maxRegion = Math.max(...WIRE_2026.regions.map((r) => r.pct))
+const agencyTones = ['bg-acacia', 'bg-brand-700', 'bg-un', 'bg-[#c08a3e]', 'bg-ink-soft']
+---
+<Site title="WIRE 2026 · Nairobi" edition={edition} description="The 10th WIRE Forum, Nairobi, Kenya, 3 to 6 November 2026: outcomes, evaluation, programme, documents and photos.">
+  <section class="container-page pt-14 sm:pt-20">
+    <p class="eyebrow animate-rise">{edition.ordinal} WIRE Forum · held</p>
+    <h1 class="mt-5 animate-rise text-[clamp(3.25rem,11vw,7.5rem)] leading-[0.92] font-medium tracking-[-0.05em] [animation-delay:80ms]">
+      WIRE 2026<span class="text-muted"> · Nairobi</span>
+    </h1>
+    <p class="mt-6 animate-rise text-lg text-ink-soft [animation-delay:140ms]">{editionDates(edition)} · Nairobi, Kenya · {edition.host}</p>
+    <p class="mt-8 max-w-3xl animate-rise text-xl leading-snug sm:text-2xl [animation-delay:200ms]">
+      The 10th WIRE Forum brought 153 participants from 55 countries and territories to Nairobi. Police, customs, wildlife authorities, prosecutors and judges met with partners from international organizations, civil society and the private sector, and held over 100 restricted access meetings on live cases.
+    </p>
+  </section>
+
+  <figure class="container-page mt-12">
+    <img src="/images/wildlife/buffalo.jpg" alt="A Cape buffalo in tall grass" class="aspect-[4/3] w-full rounded-[1.75rem] object-cover sm:aspect-[21/8]" />
+  </figure>
+
+  <section class="container-page mt-16" aria-labelledby="facts">
+    <h2 id="facts" class="sr-only">Key facts</h2>
+    <dl class="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
+      {WIRE_2026.facts.map((f) => (
+        <div class="border-t border-ink pt-5">
+          <dt class="sr-only">{f.label}</dt>
+          <dd><span class="block text-6xl font-light tracking-[-0.04em]">{f.value}</span><span class="mt-2 block text-ink-soft">{f.label}</span></dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="container-page mt-24 sm:mt-32" aria-labelledby="said">
+    <p class="eyebrow">Evaluation · 102 responses</p>
+    <h2 id="said" class="mt-3 max-w-3xl text-4xl font-medium tracking-[-0.03em] sm:text-5xl">What participants said</h2>
+    <ul class="mt-12 grid gap-6 sm:grid-cols-3">
+      {WIRE_2026.headline.map((h) => (
+        <li class="flex items-center gap-5 rounded-[1.5rem] bg-sand p-6">
+          <svg viewBox="0 0 100 100" class="size-24 shrink-0 -rotate-90" aria-hidden="true">
+            <circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="9" class="text-line" />
+            <circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" class="text-acacia" stroke-dasharray={`${(h.value / 100) * ringC} ${ringC}`} />
+          </svg>
+          <p><span class="block text-4xl font-light tracking-[-0.03em]">{h.value}%</span><span class="mt-1 block text-sm text-ink-soft">{h.label}</span></p>
+        </li>
+      ))}
+    </ul>
+
+    <div class="mt-16 grid gap-14 lg:grid-cols-[1.25fr_1fr]">
+      <div>
+        <h3 class="text-xl font-medium">Satisfied or very satisfied</h3>
+        <ul class="mt-6 space-y-3.5">
+          {WIRE_2026.satisfaction.map((s) => (
+            <li class="grid grid-cols-[minmax(0,13rem)_1fr_3rem] items-center gap-4 text-sm sm:text-[0.95rem]">
+              <span class="text-ink-soft">{s.label}</span>
+              <span class="relative h-2.5 rounded-full bg-line" aria-hidden="true">
+                <span class="absolute inset-y-0 left-0 rounded-full bg-acacia" style={`width:${s.pct}%`}></span>
+              </span>
+              <span class="text-right font-medium tabular-nums">{s.pct}%</span>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-4 text-xs text-muted">Share of 102 respondents to the post-event evaluation.</p>
+      </div>
+      <div class="space-y-12">
+        <div>
+          <h3 class="text-xl font-medium">Where participants came from</h3>
+          <p class="mt-1 text-xs text-muted">Share of all 153 participants, as given in the final report.</p>
+          <ul class="mt-6 space-y-3">
+            {WIRE_2026.regions.map((r) => (
+              <li class="grid grid-cols-[8rem_1fr_3rem] items-center gap-4 text-sm sm:text-[0.95rem]">
+                <span class="text-ink-soft">{r.label}</span>
+                <span class="h-2.5 rounded-full bg-brand-700" style={`width:${(r.pct / maxRegion) * 100}%`} aria-hidden="true"></span>
+                <span class="text-right font-medium tabular-nums">{r.pct}%</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-xl font-medium">Government participants by agency</h3>
+          <div class="mt-6 flex h-4 overflow-hidden rounded-full" aria-hidden="true">
+            {WIRE_2026.agencies.map((a, i) => <span class={agencyTones[i]} style={`width:${a.pct}%`}></span>)}
+          </div>
+          <ul class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+            {WIRE_2026.agencies.map((a, i) => (
+              <li class="flex items-center gap-2"><span class:list={['size-2.5 shrink-0 rounded-full', agencyTones[i]]}></span><span class="text-ink-soft">{a.label}</span><span class="ml-auto font-medium tabular-nums">{a.pct}%</span></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-page mt-24 sm:mt-32 grid gap-8 md:grid-cols-[16rem_1fr]" aria-labelledby="takeaways">
+    <h2 id="takeaways" class="eyebrow">Key takeaways</h2>
+    <ol class="space-y-6">
+      {takeaways.map((t, i) => (
+        <li class="grid grid-cols-[2.5rem_1fr] gap-2 border-b border-line pb-6 text-lg sm:text-xl">
+          <span class="text-sm text-muted tabular-nums">0{i + 1}</span><span>{t}</span>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <nav aria-labelledby="explore" class="container-page mt-24 sm:mt-32">
+    <h2 id="explore" class="eyebrow">Explore WIRE 2026</h2>
+    <ul class="mt-5 border-t border-ink">
+      {explore.map((s) => (
+        <li class="border-b border-line">
+          <a href={s.href} class="group grid grid-cols-[1fr_auto] items-baseline gap-x-4 py-6 no-underline sm:grid-cols-[1fr_1fr_auto] sm:py-8">
+            <span class="text-2xl font-medium tracking-tight text-ink transition-colors group-hover:text-brand-700 sm:text-4xl">{s.title}</span>
+            <span class="col-start-1 mt-1 text-muted sm:col-start-2 sm:mt-0">{s.text}</span>
+            <Icon name="arrow" class="col-start-2 row-start-1 size-6 self-center text-ink transition-transform duration-300 group-hover:translate-x-1.5 group-hover:text-brand-700 sm:col-start-3" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  {nextEdition && (
+    <section class="container-page mt-24">
+      <a href={`/${nextEdition.year}`} class="group relative isolate flex min-h-64 items-end overflow-hidden rounded-[1.75rem] p-4 no-underline sm:p-6">
+        <img src={nextEdition.image} alt="" class="absolute inset-0 -z-10 size-full object-cover" loading="lazy" />
+        <div class="glass rounded-[1.25rem] p-5 sm:p-6">
+          <p class="text-xs font-medium tracking-[0.14em] text-ink-soft uppercase">Next edition</p>
+          <p class="mt-1.5 text-3xl font-medium tracking-[-0.03em] text-ink">WIRE {nextEdition.year} · {nextEdition.city}</p>
+          <p class="mt-1 text-sm text-ink-soft">{nextEdition.host}. Dates to be announced.</p>
+        </div>
+      </a>
+    </section>
+  )}
+</Site>
