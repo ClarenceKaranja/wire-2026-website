@@ -1,5 +1,5 @@
 // Site-wide interaction polish: count-up numbers, scroll reveal, tilt cards, magnetic buttons,
-// a faint starlight trail behind the cursor and the back-to-top button.
+// faint big-cat paw prints behind the cursor and the back-to-top button.
 // Everything that moves is skipped under prefers-reduced-motion; pointer effects only run with a
 // real mouse or trackpad. Without JavaScript the page shows everything in its final state.
 
@@ -121,17 +121,20 @@ if (!reduced && finePointer) {
     el.addEventListener('pointerleave', () => { el.style.translate = '' })
   })
 
-  // Starlight: a few small sparkles that trail the cursor and fade within a second.
+  // Paw prints: a big cat's tracks follow the cursor, left and right in turn, and fade away.
   const canvas = document.createElement('canvas')
   canvas.setAttribute('aria-hidden', 'true')
-  canvas.className = 'starlight'
+  canvas.className = 'paw-trail'
   document.body.append(canvas)
   const ctx = canvas.getContext('2d')!
-  const COLORS = ['31,138,112', '201,137,47', '127,209,185']
-  type Star = {x: number; y: number; vx: number; vy: number; born: number; size: number; color: string}
-  let stars: Star[] = []
+  type Print = {x: number; y: number; angle: number; born: number; color: string}
+  let prints: Print[] = []
   let running = false
   let last: {x: number; y: number} | null = null
+  let side = 1
+  const STRIDE = 110
+  const LIFE = 1600
+  const COLORS = ['18,55,46', '201,137,47']
   const resize = () => {
     const dpr = Math.min(window.devicePixelRatio || 1, 2)
     canvas.width = innerWidth * dpr
@@ -140,42 +143,55 @@ if (!reduced && finePointer) {
   }
   resize()
   window.addEventListener('resize', resize)
-  const LIFE = 900
-  const draw = (now: number) => {
-    ctx.clearRect(0, 0, innerWidth, innerHeight)
-    stars = stars.filter((s) => now - s.born < LIFE)
-    for (const s of stars) {
-      const t = (now - s.born) / LIFE
-      const a = (1 - t) * 0.75
-      const x = s.x + s.vx * t * 30
-      const y = s.y + s.vy * t * 30 + t * 8
-      const r = s.size * (1 - t * 0.5)
-      ctx.fillStyle = `rgba(${s.color},${a})`
-      // Four-pointed star
+  // One paw, pointing up, about 22 px tall: a heel pad and four toes.
+  const paw = (p: Print, alpha: number) => {
+    ctx.save()
+    ctx.translate(p.x, p.y)
+    ctx.rotate(p.angle)
+    ctx.fillStyle = `rgba(${p.color},${alpha})`
+    ctx.beginPath()
+    ctx.moveTo(0, -1)
+    ctx.bezierCurveTo(5, -1, 8, 3, 7.5, 6.5)
+    ctx.bezierCurveTo(7, 9.5, 3.5, 9, 0, 9)
+    ctx.bezierCurveTo(-3.5, 9, -7, 9.5, -7.5, 6.5)
+    ctx.bezierCurveTo(-8, 3, -5, -1, 0, -1)
+    ctx.fill()
+    for (const [tx, ty, rx, ry, rot] of [[-8.2, -4, 2.2, 3, -0.35], [-3, -9, 2.4, 3.2, -0.1], [3, -9, 2.4, 3.2, 0.1], [8.2, -4, 2.2, 3, 0.35]]) {
       ctx.beginPath()
-      ctx.moveTo(x, y - r * 2)
-      ctx.quadraticCurveTo(x, y, x + r * 2, y)
-      ctx.quadraticCurveTo(x, y, x, y + r * 2)
-      ctx.quadraticCurveTo(x, y, x - r * 2, y)
-      ctx.quadraticCurveTo(x, y, x, y - r * 2)
+      ctx.ellipse(tx, ty, rx, ry, rot, 0, Math.PI * 2)
       ctx.fill()
     }
-    if (stars.length) requestAnimationFrame(draw)
+    ctx.restore()
+  }
+  const draw = (now: number) => {
+    ctx.clearRect(0, 0, innerWidth, innerHeight)
+    prints = prints.filter((p) => now - p.born < LIFE)
+    for (const p of prints) {
+      const t = (now - p.born) / LIFE
+      // Press in quickly, then fade slowly.
+      const alpha = (t < 0.12 ? t / 0.12 : 1 - (t - 0.12) / 0.88) * 0.38
+      paw(p, alpha)
+    }
+    if (prints.length) requestAnimationFrame(draw)
     else { running = false; ctx.clearRect(0, 0, innerWidth, innerHeight) }
   }
   window.addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse') return
-    if (last && Math.hypot(e.clientX - last.x, e.clientY - last.y) < 22) return
+    if (!last) { last = {x: e.clientX, y: e.clientY}; return }
+    const dx = e.clientX - last.x, dy = e.clientY - last.y
+    if (Math.hypot(dx, dy) < STRIDE) return
     last = {x: e.clientX, y: e.clientY}
-    if (stars.length > 40) return
-    stars.push({
-      x: e.clientX + (Math.random() - 0.5) * 10,
-      y: e.clientY + (Math.random() - 0.5) * 10,
-      vx: Math.random() - 0.5,
-      vy: Math.random() - 0.5,
+    if (prints.length >= 6) return
+    const heading = Math.atan2(dy, dx)
+    side = -side
+    // Step a little to the left or right of the path, like a real track.
+    const off = 9 * side
+    prints.push({
+      x: e.clientX - Math.sin(heading) * off + 18,
+      y: e.clientY + Math.cos(heading) * off + 18,
+      angle: heading + Math.PI / 2,
       born: performance.now(),
-      size: 1.4 + Math.random() * 1.8,
-      color: COLORS[Math.floor(Math.random() * COLORS.length)],
+      color: COLORS[Math.random() < 0.75 ? 0 : 1],
     })
     if (!running) { running = true; requestAnimationFrame(draw) }
   }, {passive: true})
