@@ -23,7 +23,7 @@ const albums = await fetchContent<any[]>(Q.ALBUMS_QUERY, Astro.locals.preview)
       {photos.map((p, i) => (
         <li class="break-inside-avoid">
           <figure class="group overflow-hidden rounded-[1.5rem] bg-white/70 ring-1 ring-forest/8">
-            <button type="button" class="block w-full cursor-zoom-in" data-full={eventPhotoSrc(p.name)} data-caption={`${p.caption} · ${DAY_LABEL[p.day]}`} data-alt={p.alt} aria-label={`Enlarge: ${p.caption}`}>
+            <button type="button" class="block w-full cursor-zoom-in" data-full={eventPhotoSrc(p.name, 2400)} data-caption={`${p.caption} · ${DAY_LABEL[p.day]}`} data-alt={p.alt} aria-label={`Enlarge: ${p.caption}`}>
               <img
                 src={eventPhotoSrc(p.name, 800)}
                 srcset={eventPhotoSrcSet(p.name)}

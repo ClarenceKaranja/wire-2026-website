@@ -1,4 +1,4 @@
-// Photographs taken at WIRE 2026 (C's "Best Photos" selection), as WebP at 800 and 1600 px wide
+// Photographs taken at WIRE 2026 (C's "Best Photos" selection), as WebP (quality 86) at 800, 1600 and 2400 px wide
 // in public/images/event-2026/. Restricted access meeting photos (days 3 and 4) were approved by C
 // (2026-12-02) on condition that captions and alt text name no countries or people.
 export interface EventPhoto {
@@ -38,5 +38,5 @@ export const EVENT_PHOTOS_2026: EventPhoto[] = [
   {name: 'muv-3064', day: 1, ratio: 1.5, alt: 'Three delegates seated together at the conference', caption: 'Delegates at WIRE 2026'},
 ]
 
-export const eventPhotoSrc = (name: string, width: 800 | 1600 = 1600) => `/images/event-2026/${name}-${width}.webp`
-export const eventPhotoSrcSet = (name: string) => `${eventPhotoSrc(name, 800)} 800w, ${eventPhotoSrc(name, 1600)} 1600w`
+export const eventPhotoSrc = (name: string, width: 800 | 1600 | 2400 = 1600) => `/images/event-2026/${name}-${width}.webp`
+export const eventPhotoSrcSet = (name: string) => ([800, 1600, 2400] as const).map((w) => `${eventPhotoSrc(name, w)} ${w}w`).join(', ')

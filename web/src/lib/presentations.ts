@@ -14,7 +14,6 @@ export interface Presentation {
 // vehicle plates and photos of suspects are blurred or covered. Slides marked restricted
 // or confidential by their owners were left out.
 export const PRESENTATIONS_2026: Presentation[] = [
-  {day: 1, title: 'Objectives, administrative and logistic arrangements', organization: 'UNODC', file: 'wire-2026-objectives-and-arrangements.pdf', sizeMb: 0.3, pages: 3},
   {day: 1, title: 'Panel 1: Trends and threats in wildlife crime', organization: 'United for Wildlife, US Fish and Wildlife Service, UNODC', file: 'wire-2026-panel-1-trends-and-threats.pdf', sizeMb: 4.0, pages: 15},
   {day: 1, title: 'Panel 2: National taskforces tackling the illegal wildlife trade', organization: 'Uganda, Thailand, India, EMPACT and Sri Lanka', file: 'wire-2026-panel-2-national-taskforces.pdf', sizeMb: 2.8, pages: 14},
   {day: 1, title: 'Gender dynamics in wildlife and forest crime', organization: 'UNODC', file: 'wire-2026-gender-dynamics-study.pdf', sizeMb: 0.4, pages: 4},
