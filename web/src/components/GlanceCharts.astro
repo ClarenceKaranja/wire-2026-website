@@ -1,0 +1,115 @@
+---
+// "WIRE 2026 at a glance": headline numbers plus small charts of who took part and what they thought.
+// Figures come from the final report (section 3 and the evaluation) via lib/editions.ts.
+// Regions cover government delegations; the rest (international bodies, civil society, private sector) is shown as one bar.
+// Colours: one green for single-series bars; green, amber and blue for parts of a whole
+// (checked for colour-blind separation). Every value is also printed as text.
+import {WIRE_2026 as W} from '../lib/editions'
+const maxRegion = Math.max(...W.regions.map((r) => r.pct))
+const maxAgency = Math.max(...W.agencies.map((a) => a.pct))
+const intl = 100 - W.regions.reduce((n, r) => n + r.pct, 0)
+const regions = [...W.regions, {label: 'Global organizations', pct: intl}]
+const dots = Array.from({length: 100}, (_, i) => i < W.gender.women)
+---
+<div class="glance">
+  <dl class="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
+    {W.facts.map((f) => (
+      <div class="border-t border-forest/15 pt-5">
+        <dt class="sr-only">{f.label}</dt>
+        <dd>
+          <span class="block text-6xl font-light tracking-[-0.04em] text-forest sm:text-7xl">{f.value}</span>
+          <span class="mt-2 block text-ink-soft">{f.label}</span>
+        </dd>
+      </div>
+    ))}
+  </dl>
+
+  <div class="mt-12 grid gap-4 lg:grid-cols-12">
+    <!-- Where participants came from -->
+    <figure class="card lg:col-span-5">
+      <figcaption class="card-title">Where participants came from</figcaption>
+      <p class="card-sub">Share of all 153 participants</p>
+      <ul class="mt-6 space-y-3.5">
+        {regions.map((r) => (
+          <li class="grid grid-cols-[8.5rem_1fr_2.75rem] sm:grid-cols-[10rem_1fr_2.75rem] items-center gap-3 text-sm" title={`${r.label}: ${r.pct}%`}>
+            <span class="truncate text-ink-soft">{r.label}</span>
+            <span class="h-2.5 rounded-full bg-forest/8"><span class="block h-full rounded-full bg-[#1f8a70]" style={`width:${Math.max((r.pct / maxRegion) * 100, 2)}%`}></span></span>
+            <span class="text-right font-medium tabular-nums text-ink">{r.pct}%</span>
+          </li>
+        ))}
+      </ul>
+    </figure>
+
+    <!-- Who took part: sector, then agency type -->
+    <figure class="card lg:col-span-7">
+      <figcaption class="card-title">Who took part</figcaption>
+      <p class="card-sub">By sector, then by agency among government participants</p>
+      <div class="mt-6 flex h-4 gap-[2px] overflow-hidden rounded-full" role="img" aria-label={W.sectors.map((s) => `${s.label} ${s.pct}%`).join(', ')}>
+        {W.sectors.map((s) => <span class="h-full first:rounded-l-full last:rounded-r-full" style={`width:${s.pct}%;background:${s.color}`} title={`${s.label}: ${s.pct}%`}></span>)}
+      </div>
+      <ul class="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-sm">
+        {W.sectors.map((s) => <li class="inline-flex items-center gap-2 text-ink-soft"><span class="size-2.5 rounded-full" style={`background:${s.color}`}></span>{s.label} <strong class="font-medium text-ink tabular-nums">{s.pct}%</strong></li>)}
+      </ul>
+      <ul class="mt-7 grid grid-cols-5 items-end gap-2 sm:gap-4" aria-label="Government participants by agency">
+        {W.agencies.map((a) => (
+          <li class="flex flex-col items-center text-center" title={`${a.label}: ${a.pct}%`}>
+            <span class="text-sm font-medium tabular-nums text-ink">{a.pct}%</span>
+            <span class="mt-2 flex h-28 w-full max-w-14 items-end rounded-t-md bg-forest/6"><span class="block w-full rounded-t-md bg-[#1f8a70]" style={`height:${Math.max((a.pct / maxAgency) * 100, 3)}%`}></span></span>
+            <span class="mt-2 text-xs leading-tight text-ink-soft">{a.label.replace(', forestry and environment', ' and forest')}</span>
+          </li>
+        ))}
+      </ul>
+    </figure>
+
+    <!-- Gender -->
+    <figure class="card lg:col-span-4">
+      <figcaption class="card-title">Women and men</figcaption>
+      <p class="card-sub">Share of {W.gender.base}</p>
+      <div class="mt-5 flex items-center gap-6">
+        <div class="grid shrink-0 grid-cols-10 gap-[3px]" role="img" aria-label={`${W.gender.women}% women, ${W.gender.men}% men`}>
+          {dots.map((w) => <span class:list={['size-2.5 rounded-full', w ? 'bg-[#1f8a70]' : 'bg-[#c9892f]/70']}></span>)}
+        </div>
+        <ul class="space-y-3 text-sm">
+          <li><span class="block text-4xl font-light tracking-[-0.03em] text-ink tabular-nums">{W.gender.women}%</span><span class="inline-flex items-center gap-2 text-ink-soft"><span class="size-2.5 rounded-full bg-[#1f8a70]"></span>Women</span></li>
+          <li><span class="block text-4xl font-light tracking-[-0.03em] text-ink tabular-nums">{W.gender.men}%</span><span class="inline-flex items-center gap-2 text-ink-soft"><span class="size-2.5 rounded-full bg-[#c9892f]/70"></span>Men</span></li>
+        </ul>
+      </div>
+    </figure>
+
+    <!-- Returning vs new -->
+    <figure class="card lg:col-span-3">
+      <figcaption class="card-title">New to WIRE</figcaption>
+      <p class="card-sub">First time at a WIRE forum</p>
+      <div class="relative mx-auto mt-4 size-32">
+        <svg viewBox="0 0 36 36" class="size-full -rotate-90" role="img" aria-label={`${W.firstTime}% attended WIRE for the first time`}>
+          <circle cx="18" cy="18" r="15.9" fill="none" stroke="currentColor" class="text-forest/8" stroke-width="3.2" />
+          <circle cx="18" cy="18" r="15.9" fill="none" stroke="#1f8a70" stroke-width="3.2" stroke-linecap="round" pathLength="100" stroke-dasharray={`${W.firstTime - 1.5} 100`} />
+        </svg>
+        <span class="absolute inset-0 grid place-items-center text-3xl font-light tabular-nums text-ink">{W.firstTime}%</span>
+      </div>
+      <p class="mt-3 text-center text-sm text-ink-soft">{100 - W.firstTime}% had been before</p>
+    </figure>
+
+    <!-- What participants said -->
+    <figure class="card card-dark lg:col-span-5">
+      <figcaption class="card-title !text-white">What participants said</figcaption>
+      <p class="card-sub !text-white/70">Evaluation, 102 responses from 40 countries and territories</p>
+      <ul class="mt-5 grid grid-cols-3 gap-3">
+        {[{value: 95, label: 'satisfied with the topics and networking'}, ...W.headline.slice(0, 2)].map((h) => (
+          <li>
+            <span class="block text-4xl font-light tracking-[-0.03em] tabular-nums text-white">{h.value}%</span>
+            <span class="mt-1 block text-xs leading-snug text-white/75">{h.label}</span>
+          </li>
+        ))}
+      </ul>
+      <a href="/2026/outcomes" class="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-brand-200 no-underline hover:text-white">Outcomes and evaluation →</a>
+    </figure>
+  </div>
+</div>
+<style>
+  .card { border-radius: 1.5rem; background: rgb(255 255 255 / 0.72); padding: 1.5rem; box-shadow: inset 0 0 0 1px rgb(18 55 46 / 0.08); }
+  @media (min-width: 640px) { .card { padding: 1.75rem; } }
+  .card-dark { background: var(--color-forest); box-shadow: none; color: #fff; }
+  .card-title { font-size: 1.125rem; font-weight: 500; color: var(--color-forest); }
+  .card-sub { margin-top: 0.25rem; font-size: 0.875rem; color: var(--color-muted); }
+</style>

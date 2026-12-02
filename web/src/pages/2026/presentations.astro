@@ -13,7 +13,7 @@ const byDay = DAYS.map((label, i) => ({label: `Day ${i + 1} · ${label}`, items:
   <section class="container-page pt-14 sm:pt-20">
     <p class="eyebrow">WIRE 2026 · Presentations</p>
     <h1 class="mt-4 max-w-4xl text-[clamp(2.75rem,8vw,5.5rem)] leading-[0.96] font-medium tracking-[-0.045em] text-forest">Presentations</h1>
-    <p class="mt-6 max-w-3xl text-xl leading-snug text-ink-soft">Slides shared by speakers in the open sessions of WIRE 2026, as PDF. Restricted access meetings were not recorded and are not published.</p>
+    <p class="mt-6 max-w-3xl text-xl leading-snug text-ink-soft">Slides shared by speakers in the open sessions of WIRE 2026, as PDF. Personal details and sensitive case material have been blurred or removed. Restricted access meetings are not published.</p>
   </section>
 
   <section class="container-page mt-14">
@@ -30,11 +30,11 @@ const byDay = DAYS.map((label, i) => ({label: `Day ${i + 1} · ${label}`, items:
             <ul class="mt-5 grid gap-3 md:grid-cols-2">
               {d.items.map((p) => (
                 <li>
-                  <a href={`/documents/2026/presentations/${p.file}`} download class="group flex h-full items-start gap-4 rounded-[1.25rem] bg-white/70 p-5 no-underline ring-1 ring-forest/8 transition-colors hover:bg-white">
+                  <a href={`/documents/2026/presentations/${p.file}`} target="_blank" rel="noopener" class="group flex h-full items-start gap-4 rounded-[1.25rem] bg-white/70 p-5 no-underline ring-1 ring-forest/8 transition-colors hover:bg-white">
                     <span class="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand-100 text-brand-700"><Icon name="file" class="size-5" /></span>
                     <span class="min-w-0 flex-1">
                       <span class="block font-medium text-ink">{p.title}</span>
-                      <span class="mt-1 block text-sm text-ink-soft">{p.presenter} · {p.organization}</span>
+                      <span class="mt-1 block text-sm text-ink-soft">{p.presenter ? `${p.presenter} · ${p.organization}` : p.organization}</span>
                       <span class="mt-2 block text-xs text-muted">PDF{p.pages ? `, ${p.pages} pages` : ''}, {p.sizeMb.toFixed(1)} MB</span>
                     </span>
                     <Icon name="download" class="mt-1 size-4 shrink-0 text-brand-700" />
