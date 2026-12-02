@@ -53,6 +53,9 @@ export default defineConfig({
   // Pre-built pages are written as page.html, so /privacy is served without a redirect to /privacy/.
   build: {format: 'file'},
   compressHTML: true,
+  // Fetch a page in the background as soon as the visitor points at (or focuses) a link to it,
+  // so most clicks open instantly.
+  prefetch: {prefetchAll: true, defaultStrategy: 'hover'},
   security: {checkOrigin: true},
   devToolbar: {enabled: false},
   env: {

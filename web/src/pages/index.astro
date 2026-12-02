@@ -7,7 +7,7 @@ import Photo from '../components/Photo.astro'
 import EditionCard from '../components/EditionCard.astro'
 import GlanceCharts from '../components/GlanceCharts.astro'
 import {CONTACT_EMAIL, EDITIONS, editionPath, latestHeld, nextEdition} from '../lib/editions'
-import {PHOTOS, type PhotoName} from '../lib/photos'
+import {PHOTOS, photoSrcSet, type PhotoName} from '../lib/photos'
 
 const slides: {name: PhotoName; position: string}[] = [
   {name: 'elephants', position: 'object-[50%_45%]'},
@@ -38,7 +38,12 @@ const pillars = [
     <div class="absolute inset-0 -z-10" aria-hidden="true">
       {slides.map((s, i) => (
         <div class:list={['hero-slide absolute inset-0', i === 0 && 'is-active']} data-slide={i} data-credit={PHOTOS[s.name].author}>
-          <Photo name={s.name} eager={i === 0} decorative class={`size-full object-cover ${s.position}`} />
+          {i === 0 ? (
+            <Photo name={s.name} eager decorative class={`size-full object-cover ${s.position}`} />
+          ) : (
+            // Later photos load only when they are next in line, so the first one gets the full connection.
+            <img data-srcset={photoSrcSet(s.name)} sizes="100vw" alt="" width="1400" height={Math.round(1400 / PHOTOS[s.name].ratio)} decoding="async" class={`size-full object-cover ${s.position}`} />
+          )}
         </div>
       ))}
     </div>
@@ -184,9 +189,16 @@ const pillars = [
     let i = 0
     let timer: number | undefined
     let paused = false
+    // Give a waiting slide its photo (the browser then picks the right size from srcset).
+    const load = (n: number) => {
+      const img = slides[(n + slides.length) % slides.length].querySelector<HTMLImageElement>('img[data-srcset]')
+      if (img) { img.srcset = img.dataset.srcset!; img.removeAttribute('data-srcset') }
+    }
     const show = (n: number) => {
       n = (n + slides.length) % slides.length
       if (n === i) return
+      load(n)
+      load(n + 1)
       slides[i].classList.remove('is-active')
       dots[i]?.removeAttribute('aria-current')
       dots[i]?.firstElementChild?.classList.replace('w-6', 'w-1.5')
@@ -233,7 +245,8 @@ const pillars = [
     controls?.addEventListener('focusin', () => pause(true))
     controls?.addEventListener('focusout', (e) => { if (!controls.contains(e.relatedTarget as Node)) pause(false) })
     // Start the timer only after the first photo is in, so the others never compete with it for bandwidth.
-    if (document.readyState === 'complete') schedule()
-    else window.addEventListener('load', schedule)
+    const start = () => { load(1); load(-1); schedule() }
+    if (document.readyState === 'complete') start()
+    else window.addEventListener('load', start)
   }
 </script>
