@@ -1,107 +1,107 @@
 ---
-import Base from '../layouts/Base.astro'
+// wireforum.org: the main WIRE site. Explains WIRE and links to each year's edition.
+import Site from '../layouts/Site.astro'
 import Icon from '../components/Icon.astro'
-import RichText from '../components/RichText.astro'
-import {fetchContent, getSettings, Q} from '../lib/content'
-import {imageSrcSet, imageUrl} from '../lib/image'
-import {formatDateTime, formatRange, resolvePhase} from '../lib/time'
+import {EDITIONS, editionDates, editionPath, latestHeld, nextEdition, WIRE_2026} from '../lib/editions'
 
-const preview = Astro.locals.preview
-const [settings, data] = await Promise.all([getSettings(preview), fetchContent<any>(Q.HOME_QUERY, preview)])
-const home = data.home ?? {}
-const phase = resolvePhase(settings.eventPhase, settings.startDate, settings.endDate)
-const dates = formatRange(settings.startDate, settings.endDate)
-const place = [settings.venueName, settings.city, settings.country].filter(Boolean).join(', ')
-const hero = home.heroImage
-const latest = data.latest
-const status = {before: 'Upcoming', during: 'Taking place now', after: 'Held'}[phase]
-
-// The homepage is a simple index: each section of the site, one line each.
-const sections = [
-  {href: '/agenda', title: 'Agenda', text: 'Four days of sessions, in Nairobi time'},
-  phase === 'after'
-    ? {href: '/gallery', title: 'Photo gallery', text: 'Approved photographs from WIRE'}
-    : {href: '/participant-information', title: 'Participant information', text: 'Venue, travel, eTA, accommodation and FAQs'},
-  {href: '/downloads', title: 'Downloads', text: 'Agenda, information and logistics notes'},
-  {href: '/announcements', title: 'Announcements', text: 'Latest updates for participants'},
-  phase === 'after'
-    ? {href: '/participant-information', title: 'Participant information', text: 'Practical information for WIRE'}
-    : {href: '/gallery', title: 'Photo gallery', text: 'Photographs from WIRE'},
-  {href: '/about', title: 'About WIRE', text: 'WIRE, its organizers and partners'},
+const pillars = [
+  {title: 'Share what is happening', text: 'Information on ongoing and emerging wildlife trafficking trends, routes and methods, shared between the regions that see them.'},
+  {title: 'Work real cases', text: 'Restricted access meetings where agencies review active cases, mutual legal assistance and follow-up on seizures.'},
+  {title: 'Build the network', text: 'Police, customs, wildlife authorities, prosecutors and judges, with partners from civil society and the private sector.'},
 ]
 ---
-<Base>
-  <section class="container-page pt-14 pb-16 sm:pt-24 sm:pb-24 lg:pt-32">
-    <p class="eyebrow animate-rise">{settings.edition} {settings.eventName}</p>
-    <h1 class="mt-6 animate-rise text-[clamp(5rem,27vw,9rem)] sm:text-[clamp(6rem,15vw,13.5rem)] leading-[0.86] font-medium tracking-[-0.055em] [animation-delay:80ms]">
-      WIRE
-    </h1>
-    <div class="mt-10 h-1.5 w-24 animate-rise bg-un [animation-delay:160ms] sm:mt-14" aria-hidden="true"></div>
-    <dl class="mt-8 grid max-w-4xl animate-rise gap-6 [animation-delay:200ms] sm:grid-cols-3">
-      <div>
-        <dt class="eyebrow">Dates</dt>
-        <dd class="mt-1.5 text-lg">{dates}</dd>
+<Site overlay tone="savanna">
+  <section class="relative isolate flex min-h-[92svh] items-end overflow-hidden bg-dusk text-white">
+    <img src="/images/wildlife/elephant.jpg" alt="" class="absolute inset-0 -z-10 size-full object-cover object-[50%_35%]" fetchpriority="high" />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-dusk/45 via-dusk/35 to-dusk/90 sm:via-dusk/10 sm:to-dusk/85" aria-hidden="true"></div>
+    <div class="container-page pt-32 pb-14 sm:pb-20">
+      <p class="animate-rise text-xs font-medium tracking-[0.2em] text-white/80 uppercase">Wildlife Inter-Regional Enforcement Forum</p>
+      <h1 class="mt-5 animate-rise text-[clamp(5rem,22vw,12rem)] leading-[0.85] font-medium tracking-[-0.055em] text-white [animation-delay:80ms]">WIRE</h1>
+      <p class="mt-8 max-w-2xl animate-rise text-xl leading-snug text-white/90 [animation-delay:160ms] sm:text-2xl">
+        Where wildlife law enforcement and criminal justice practitioners from Africa, Asia and beyond meet to take on wildlife crime together.
+      </p>
+      <div class="mt-10 flex animate-rise flex-wrap gap-3 [animation-delay:240ms]">
+        <a href={editionPath(latestHeld)} class="glass inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium text-ink no-underline hover:text-ink">
+          WIRE {latestHeld.year} · {latestHeld.city}<Icon name="arrow" class="size-4" />
+        </a>
+        <a href="/about" class="glass-dark inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium text-white no-underline hover:text-white">About WIRE</a>
       </div>
-      <div>
-        <dt class="eyebrow">Place</dt>
-        <dd class="mt-1.5 text-lg">{place}</dd>
-      </div>
-      <div>
-        <dt class="eyebrow">Status</dt>
-        <dd class="mt-1.5 text-lg">{status}</dd>
-      </div>
-    </dl>
-    {home.heroLead && <p class="mt-10 max-w-2xl animate-rise text-xl leading-relaxed text-ink-soft [animation-delay:240ms] sm:text-2xl sm:leading-snug">{home.heroLead}</p>}
+      {nextEdition && (
+        <a href={editionPath(nextEdition)} class="glass-dark mt-12 inline-flex animate-rise items-center gap-3 rounded-2xl px-4 py-3 text-white no-underline [animation-delay:300ms] hover:text-white sm:absolute sm:right-12 sm:bottom-20 sm:mt-0">
+          <span class="rounded-full bg-un px-2 py-0.5 text-[0.7rem] font-semibold tracking-[0.08em] text-ink uppercase">Next</span>
+          <span class="text-sm"><strong class="font-semibold">WIRE {nextEdition.year} · {nextEdition.city}</strong></span>
+          <Icon name="arrow" class="size-4" />
+        </a>
+      )}
+    </div>
   </section>
 
-  {hero?.asset && (
-    <figure class="container-page">
-      <img
-        src={imageUrl(hero, 1600, 686)}
-        srcset={imageSrcSet(hero, [640, 960, 1280, 1600, 2200], 1600 / 686)}
-        sizes="(min-width: 1280px) 76rem, 100vw"
-        alt={hero.alt ?? ''}
-        width="1600"
-        height="686"
-        fetchpriority="high"
-        class="aspect-[4/3] w-full object-cover sm:aspect-[1600/686]"
-      />
-      {hero.credit && <figcaption class="mt-2 text-xs text-muted">Photo: {hero.credit}</figcaption>}
-    </figure>
-  )}
+  <section class="container-page pt-20 sm:pt-28" aria-labelledby="glance">
+    <h2 id="glance" class="text-xs font-medium tracking-[0.16em] text-acacia/80 uppercase">WIRE {latestHeld.year} at a glance</h2>
+    <dl class="mt-8 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
+      {WIRE_2026.facts.map((f) => (
+        <div class="border-t border-acacia/20 pt-5">
+          <dt class="sr-only">{f.label}</dt>
+          <dd>
+            <span class="block text-6xl font-light tracking-[-0.04em] text-acacia-ink sm:text-7xl">{f.value}</span>
+            <span class="mt-2 block text-ink-soft">{f.label}</span>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
 
-  {phase === 'after' && home.outcomesSummary?.length > 0 && (
-    <section class="container-page mt-20 grid gap-6 md:grid-cols-[16rem_1fr]">
-      <h2 class="eyebrow">{home.outcomesHeading || 'Outcomes of WIRE'}</h2>
-      <RichText value={home.outcomesSummary} class="max-w-3xl text-xl" />
-    </section>
-  )}
-
-  <nav aria-labelledby="explore" class="container-page mt-20 sm:mt-28">
-    <h2 id="explore" class="eyebrow">Explore</h2>
-    <ul class="mt-5 border-t border-ink">
-      {sections.map((s, i) => (
-        <li class="border-b border-line">
-          <a href={s.href} class="group grid grid-cols-[2.25rem_1fr_auto] items-baseline gap-x-4 py-6 no-underline sm:grid-cols-[4rem_1fr_1fr_auto] sm:py-8">
-            <span class="text-sm text-muted tabular-nums">{String(i + 1).padStart(2, '0')}</span>
-            <span class="text-2xl font-medium tracking-tight text-ink transition-colors group-hover:text-brand-700 sm:text-4xl">{s.title}</span>
-            <span class="col-start-2 mt-1 text-muted sm:col-start-3 sm:mt-0">{s.text}</span>
-            <Icon name="arrow" class="col-start-3 row-start-1 size-6 self-center text-ink transition-transform duration-300 group-hover:translate-x-1.5 group-hover:text-brand-700 sm:col-start-4" />
+  <section class="container-page pt-24 sm:pt-32" aria-labelledby="editions">
+    <div class="flex items-end justify-between gap-6">
+      <h2 id="editions" class="text-4xl font-medium tracking-[-0.03em] text-acacia-ink sm:text-5xl">Editions</h2>
+      <a href="/editions" class="hidden text-sm font-medium text-acacia no-underline hover:text-brand-700 sm:inline-flex sm:items-center sm:gap-1.5">All editions<Icon name="arrow" class="size-4" /></a>
+    </div>
+    <ul class="mt-10 grid gap-6 md:grid-cols-2">
+      {EDITIONS.map((e) => (
+        <li>
+          <a href={editionPath(e)} class="group relative isolate block overflow-hidden rounded-[1.75rem] no-underline shadow-[0_30px_60px_-30px_rgb(20_17_13/0.45)]">
+            <img src={e.image} alt={e.imageAlt} loading="lazy" class="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
+            <div class="glass absolute inset-x-3 bottom-3 rounded-[1.25rem] p-5 sm:inset-x-4 sm:bottom-4 sm:p-6">
+              <p class="text-xs font-medium tracking-[0.14em] text-ink-soft uppercase">
+                {e.status === 'upcoming' ? 'Next edition' : `${e.ordinal} edition · held`}
+              </p>
+              <p class="mt-1.5 text-3xl font-medium tracking-[-0.03em] text-ink">WIRE {e.year} · {e.city}</p>
+              <p class="mt-1 text-sm text-ink-soft">{editionDates(e)} · {e.host.replace(/^Hosted by /, '')}</p>
+              <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-brand-700">
+                {e.status === 'upcoming' ? 'What we know so far' : 'View edition'}<Icon name="arrow" class="size-4 transition-transform group-hover:translate-x-1" />
+              </span>
+            </div>
           </a>
         </li>
       ))}
     </ul>
-  </nav>
+  </section>
 
-  {latest && (
-    <section aria-labelledby="latest" class="container-page mt-20">
-      <div class="flex flex-col gap-3 bg-sand p-6 sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:p-8">
-        <div>
-          <h2 id="latest" class="eyebrow">Latest announcement · <time datetime={latest.publishedAt}>{formatDateTime(latest.publishedAt, false)}</time></h2>
-          <p class="mt-2 text-lg font-medium">{latest.title}</p>
-        </div>
-        <a href={`/announcements#announcement-${latest._id}`} class="btn-quiet shrink-0 self-start sm:self-center">Read<Icon name="arrow" class="size-4" /></a>
+  <section class="container-page pt-24 sm:pt-32" aria-labelledby="what">
+    <div class="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+      <div>
+        <h2 id="what" class="text-4xl font-medium tracking-[-0.03em] text-acacia-ink sm:text-5xl">It takes a network to defeat a network</h2>
+        <p class="mt-6 max-w-md text-lg text-ink-soft">WIRE is an annual forum, organized by UNODC, for the agencies that investigate, prosecute and adjudicate wildlife and forest crime across regions.</p>
+        <a href="/about" class="mt-6 inline-flex items-center gap-1.5 font-medium text-acacia no-underline hover:text-brand-700">More about WIRE<Icon name="arrow" class="size-4" /></a>
       </div>
-    </section>
-  )}
-</Base>
+      <ul class="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
+        {pillars.map((p, i) => (
+          <li class="rounded-[1.25rem] bg-white/60 p-6 ring-1 ring-acacia/10">
+            <p class="text-sm text-acacia/70 tabular-nums">0{i + 1}</p>
+            <h3 class="mt-2 text-xl font-medium text-acacia-ink">{p.title}</h3>
+            <p class="mt-2 text-ink-soft">{p.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="container-page pt-24 sm:pt-32">
+    <div class="relative isolate overflow-hidden rounded-[1.75rem] bg-acacia px-6 py-12 text-white sm:px-12 sm:py-16">
+      <img src="/images/wildlife/impala.jpg" alt="" class="absolute inset-y-0 right-0 -z-10 hidden h-full w-1/2 object-cover object-[70%_50%] opacity-40 [mask-image:linear-gradient(to_right,transparent,black_60%)] md:block" />
+      <h2 class="max-w-xl text-3xl font-medium tracking-[-0.03em] text-white sm:text-4xl">Contact the WIRE team</h2>
+      <p class="mt-4 max-w-lg text-white/80">Questions about WIRE, past reports or taking part in a future edition.</p>
+      <a href="mailto:unodc-wire@un.org" class="glass mt-8 inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium text-ink no-underline hover:text-ink"><Icon name="mail" class="size-4" />unodc-wire@un.org</a>
+    </div>
+  </section>
+</Site>

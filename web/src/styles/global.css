@@ -30,6 +30,13 @@
   --color-alert: #a3231d;
   --color-alert-soft: #fcebea;
 
+  /* Main-site landing page: warm savanna tones (WIRE reference site, 2026 redesign). */
+  --color-savanna: #f3ede2;
+  --color-savanna-deep: #e8dfcf;
+  --color-acacia: #2f4a3a;
+  --color-acacia-ink: #1f3328;
+  --color-dusk: #14110d;
+
   --animate-rise: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   @keyframes rise {
     from {
@@ -137,4 +144,30 @@
   .prose-wire strong {
     @apply font-semibold text-ink;
   }
+}
+
+/* Frosted glass, kept subtle (macOS/iOS style). Solid fallbacks when the
+   browser can't blur or the visitor asked for less transparency. */
+@utility glass {
+  background: rgb(255 255 255 / 0.72);
+  border: 1px solid rgb(255 255 255 / 0.6);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.5) inset, 0 10px 30px -12px rgb(20 17 13 / 0.18);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  backdrop-filter: blur(20px) saturate(170%);
+}
+@utility glass-dark {
+  background: rgb(20 17 13 / 0.32);
+  border: 1px solid rgb(255 255 255 / 0.18);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+}
+/* Menus and popovers sit over text, so they need a denser tint to stay readable. */
+.glass-solid { background: rgb(255 255 255 / 0.9) !important; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass { background: rgb(255 255 255 / 0.96); }
+  .glass-dark { background: rgb(20 17 13 / 0.85); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .glass-dark { background: var(--color-dusk); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
