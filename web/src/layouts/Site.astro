@@ -28,7 +28,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site)
     <title>{pageTitle}</title>
     <meta name="description" content={metaDescription} />
     <link rel="canonical" href={canonical} />
-    {(noindex || preview) && <meta name="robots" content="noindex, nofollow" />}
+    {(noindex || preview || __NOINDEX__) && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#eef7f2" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content="website" />
