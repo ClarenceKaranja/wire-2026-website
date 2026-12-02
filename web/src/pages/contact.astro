@@ -1,0 +1,15 @@
+---
+export const prerender = true
+import Site from '../layouts/Site.astro'
+import Icon from '../components/Icon.astro'
+import {CONTACT_EMAIL} from '../lib/editions'
+---
+<Site title="Contact" description="Contact the UNODC WIRE team.">
+  <section class="container-page pt-14 sm:pt-20">
+    <p class="eyebrow">Contact</p>
+    <h1 class="mt-4 text-[clamp(3rem,9vw,6rem)] leading-[0.95] font-medium tracking-[-0.05em]">Contact the WIRE team</h1>
+    <p class="mt-6 max-w-2xl text-xl leading-snug text-ink-soft">For questions about the WIRE Forum, past reports, or taking part in a future edition, write to the UNODC WIRE team.</p>
+    <a href={`mailto:${CONTACT_EMAIL}`} class="btn-primary mt-10 rounded-full text-base"><Icon name="mail" class="size-5" />{CONTACT_EMAIL}</a>
+    <p class="mt-6 max-w-2xl text-sm text-muted">To ask for a photo of you to be removed from the gallery, write to the same address with a link to the photo.</p>
+  </section>
+</Site>

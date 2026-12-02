@@ -1,0 +1,19 @@
+---
+export const prerender = true
+import Site from '../layouts/Site.astro'
+import EditionCard from '../components/EditionCard.astro'
+import {EDITIONS} from '../lib/editions'
+---
+<Site title="Editions" tone="savanna" description="Every edition of the WIRE Forum, newest first.">
+  <section class="container-page pt-14 sm:pt-20">
+    <p class="text-xs font-medium tracking-[0.16em] text-acacia/80 uppercase">WIRE Forum</p>
+    <h1 class="mt-4 text-[clamp(3rem,9vw,6rem)] leading-[0.95] font-medium tracking-[-0.05em] text-acacia-ink">Editions</h1>
+  </section>
+  <ul class="container-page mt-12 grid gap-6 md:grid-cols-2">
+    {EDITIONS.map((e) => (
+      <li>
+        <EditionCard edition={e} summary />
+      </li>
+    ))}
+  </ul>
+</Site>

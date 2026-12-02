@@ -1,0 +1,36 @@
+---
+// Privacy notice for wireforum.org. Plain description of what the site does and does not collect.
+// Keep this in step with the code: if analytics, forms or new cookies are ever added, update it first.
+export const prerender = true
+import ProsePage from '../components/ProsePage.astro'
+import {CONTACT_EMAIL} from '../lib/editions'
+---
+<ProsePage title="Privacy" eyebrow="wireforum.org" updated="2 December 2026" description="How wireforum.org handles your information: no tracking cookies, no analytics, and no forms that collect personal data.">
+  <p>This notice explains what information is processed when you visit wireforum.org, the website of the Wildlife Inter-Regional Enforcement (WIRE) Forum. The site is run by the United Nations Office on Drugs and Crime (UNODC). In short: <strong>we do not track you, we do not use analytics or advertising cookies, and the site has no forms that collect personal data.</strong></p>
+
+  <h2>What we collect</h2>
+  <p>You can read every page and download every document without giving us any personal information. The site has no accounts, sign-up forms, comments or newsletters.</p>
+  <p>If you write to us at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>, we receive your email address and whatever you include in your message. We use it only to answer you and to organize WIRE, and we do not add you to mailing lists without asking.</p>
+
+  <h2>Cookies</h2>
+  <p>The site itself sets no cookies. One cookie exists only for the small team that edits the site: when an editor opens a draft preview from the content system, a signed preview cookie is set in that editor’s browser for up to one hour so they can see unpublished changes. Visitors never receive it.</p>
+
+  <h2>Technical data needed to deliver the site</h2>
+  <p>The site is hosted on Cloudflare’s network. Like any web server, it receives technical information with each request, such as your IP address, browser type, the page requested and the time. Cloudflare processes this to deliver pages quickly and to protect the site against abuse and attacks, and keeps it only for a short period under its own policies. The site also keeps short-lived technical logs so we can find and fix errors. We do not combine it with other data or use it to identify visitors.</p>
+  <p>Page text, documents and photos are stored in Sanity, the content system the team uses to edit the site. Sanity holds the content we publish, not information about visitors.</p>
+  <p>Fonts and wildlife photos are served from wireforum.org itself, so your browser does not contact Google Fonts or other third parties when you read the site. The one exception is the invitation video on the WIRE 2027 page, which is embedded from YouTube in its privacy-enhanced mode: YouTube (Google) receives your request when that page loads the player, and may set cookies or similar storage only if you play the video. Its use is covered by <a href="https://policies.google.com/privacy" rel="noopener">Google’s privacy policy</a>.</p>
+
+  <h2>Event photos and participants</h2>
+  <p>Photos from WIRE events show participants who attended in person. We never publish participant lists or contact details on this site. Restricted access meetings are not photographed or described in detail.</p>
+  <p>If you appear in a photo and would like it removed, write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> with the page address and we will take it down.</p>
+
+  <h2>Links to other sites</h2>
+  <p>Some pages link to other websites, such as UNODC, partner organizations and photo credits on Unsplash. Those sites have their own privacy practices, which this notice does not cover.</p>
+
+  <h2>Your questions and requests</h2>
+  <p>UNODC handles personal data in line with the United Nations’ Personal Data Protection and Privacy Principles. To ask what information we hold about you, or to ask us to correct or delete it, contact <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+  <p>Nothing in this notice is a waiver, express or implied, of the privileges and immunities of the United Nations.</p>
+
+  <h2>Changes to this notice</h2>
+  <p>If the way the site handles information changes, we will update this page and the date at the top.</p>
+</ProsePage>

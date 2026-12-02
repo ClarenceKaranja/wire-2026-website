@@ -1,0 +1,29 @@
+---
+// Terms of use, disclaimer and photo credits for wireforum.org.
+export const prerender = true
+import ProsePage from '../components/ProsePage.astro'
+import {CONTACT_EMAIL} from '../lib/editions'
+import {PHOTOS} from '../lib/photos'
+const credits = Object.values(PHOTOS)
+---
+<ProsePage title="Terms of use" eyebrow="wireforum.org" updated="2 December 2026" description="Terms of use for wireforum.org, the website of the WIRE Forum, with disclaimers and photo credits.">
+  <p>wireforum.org is the website of the Wildlife Inter-Regional Enforcement (WIRE) Forum, organized by the United Nations Office on Drugs and Crime (UNODC). By using the site you accept these terms.</p>
+
+  <h2>Using the content</h2>
+  <p>You may read, download and share the documents on this site for non-commercial purposes, provided you credit the source and do not change the content. Presentations remain the work of their authors and their organizations; please credit them when you refer to them. For any other use, contact <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+
+  <h2>Disclaimer</h2>
+  <p>The content of this site is provided for information. Views expressed in presentations and by speakers are those of their authors and do not necessarily reflect the views or policies of UNODC or contributory organizations, nor does their mention imply endorsement.</p>
+  <p>The designations employed and the presentation of material on this site do not imply the expression of any opinion whatsoever on the part of the Secretariat of the United Nations concerning the legal status of any country, territory, city or area, or of its authorities, or concerning the delimitation of its frontiers or boundaries.</p>
+  <p>UNODC makes reasonable efforts to keep the site accurate but gives no warranty about its content, and is not responsible for the content of external sites linked from it.</p>
+  <p>Nothing in these terms is a waiver, express or implied, of the privileges and immunities of the United Nations.</p>
+
+  <h2>Privacy</h2>
+  <p>See the <a href="/privacy">privacy notice</a>. The site uses no tracking cookies or analytics.</p>
+
+  <h2 id="photos">Photo credits</h2>
+  <p>Wildlife photos are from Unsplash and used under the <a href="https://unsplash.com/license" rel="noopener">Unsplash licence</a>. Event photos are by UNODC.</p>
+  <ul>
+    {credits.map((c) => <li>{c.alt}: <a href={c.url} rel="noopener">{c.author}</a> on Unsplash</li>)}
+  </ul>
+</ProsePage>

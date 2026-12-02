@@ -1,0 +1,82 @@
+---
+import Base from '../../layouts/Base.astro'
+import PageHeader from '../../components/PageHeader.astro'
+import DocumentItem from '../../components/DocumentItem.astro'
+import EmptyState from '../../components/EmptyState.astro'
+import Icon from '../../components/Icon.astro'
+import {fetchContent, Q} from '../../lib/content'
+import {RESOURCE_CATEGORY_LABELS} from '../../lib/format'
+
+// Logistics notes only mattered before the event, so they are left out here (they stay in Sanity).
+const docs = (await fetchContent<any[]>(Q.RESOURCES_QUERY, Astro.locals.preview)).filter((d) => d.category !== 'logistics')
+const current = docs.filter((d) => d.status === 'current')
+const archived = docs.filter((d) => d.status === 'archived')
+const featured = current.filter((d) => d.featured)
+const rest = current.filter((d) => !d.featured)
+const order = Object.keys(RESOURCE_CATEGORY_LABELS)
+const groups = order
+  .map((cat) => ({cat, label: RESOURCE_CATEGORY_LABELS[cat], items: rest.filter((d) => (d.category || 'other') === cat)}))
+  .filter((g) => g.items.length > 0)
+---
+<Base title="Documents" description="The WIRE 2026 final report, gender survey results, agenda and information note.">
+  <PageHeader
+    eyebrow="WIRE 2026 · Documents"
+    title="Documents"
+    lead="The record of WIRE 2026: the final report, the gender survey results, the agenda and the information note."
+  />
+  <div class="container-page pt-12 pb-10 sm:pt-16">
+    <section aria-labelledby="after-wire" class="mb-12">
+      <h2 id="after-wire" class="text-xl font-semibold">After WIRE</h2>
+      <ul class="mt-2 divide-y divide-line border-y border-line">
+        {!docs.some((d) => d.category === 'report' && d.status === 'current') && (
+          <li class="py-5">
+            <h3 class="text-lg font-medium leading-snug tracking-tight">Final report</h3>
+            <p class="mt-1 text-[0.95rem] text-ink-soft">Will be published here in English, French and Portuguese once approved.</p>
+          </li>
+        )}
+        <li class="flex flex-col gap-3 py-5 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
+          <div>
+            <h3 class="text-lg font-medium leading-snug tracking-tight">Gender survey results: roles of women and gender dynamics in wildlife and forest crime</h3>
+            <p class="mt-1 max-w-2xl text-[0.95rem] text-ink-soft">Answers from 106 practitioners, with a comparison of women and men respondents. <a href="/2026/gender-survey">Summary</a></p>
+          </div>
+          <a href="/documents/2026/wire-2026-gender-survey-results.pdf" data-astro-prefetch="false" class="btn-secondary shrink-0 self-start" download><Icon name="download" class="size-4" />PDF, 0.4 MB</a>
+        </li>
+      </ul>
+    </section>
+    {current.length === 0 && archived.length === 0 ? (
+      <EmptyState icon="file" title="No documents have been published yet">Agendas, information notes and presentations will appear here as soon as they are approved for release.</EmptyState>
+    ) : (
+      <>
+        {groups.length > 1 && (
+          <nav aria-label="Document categories" class="mb-8 flex flex-wrap gap-2">
+            {featured.length > 0 && <a href="#key-documents" class="tag border border-line bg-white py-1.5 text-ink-soft no-underline hover:border-brand-800">Key documents</a>}
+            {groups.map((g) => <a href={`#${g.cat}`} class="tag border border-line bg-white py-1.5 text-ink-soft no-underline hover:border-brand-800">{g.label}</a>)}
+          </nav>
+        )}
+        {featured.length > 0 && (
+          <section id="key-documents" aria-labelledby="key-documents-h">
+            <h2 id="key-documents-h" class="text-xl font-semibold">Key documents</h2>
+            <ul class="mt-2 divide-y divide-line border-y border-line">{featured.map((d) => <DocumentItem doc={d} showCategory />)}</ul>
+          </section>
+        )}
+        {groups.map((g) => (
+          <section id={g.cat} class="mt-12" aria-labelledby={`${g.cat}-h`}>
+            <h2 id={`${g.cat}-h`} class="text-xl font-semibold">{g.label}</h2>
+            <ul class="mt-2 divide-y divide-line border-y border-line">{g.items.map((d) => <DocumentItem doc={d} />)}</ul>
+          </section>
+        ))}
+        {current.length === 0 && <p class="text-ink-soft">There are no current documents. Earlier documents are listed below.</p>}
+        {archived.length > 0 && (
+          <details class="group mt-14 border border-line bg-white px-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-display font-medium [&::-webkit-details-marker]:hidden">
+              Earlier versions and archive ({archived.length})
+              <Icon name="chevronDown" class="size-5 text-brand-800 transition-transform group-open:rotate-180" />
+            </summary>
+            <p class="text-sm text-muted">These documents have been replaced or are kept for reference only.</p>
+            <ul class="divide-y divide-line">{archived.map((d) => <DocumentItem doc={d} showCategory />)}</ul>
+          </details>
+        )}
+      </>
+    )}
+  </div>
+</Base>

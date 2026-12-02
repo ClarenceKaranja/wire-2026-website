@@ -1,0 +1,51 @@
+---
+// WIRE 2026 presentations (PDF), grouped by day. Data in lib/presentations.ts.
+export const prerender = true
+import Base from '../../layouts/Base.astro'
+import Icon from '../../components/Icon.astro'
+import {PRESENTATIONS_2026 as items} from '../../lib/presentations'
+import {CONTACT_EMAIL} from '../../lib/editions'
+
+const DAYS = ['Tuesday 3 November', 'Wednesday 4 November', 'Thursday 5 November', 'Friday 6 November']
+const byDay = DAYS.map((label, i) => ({label: `Day ${i + 1} · ${label}`, items: items.filter((p) => p.day === i + 1)})).filter((d) => d.items.length)
+---
+<Base title="Presentations" description="Slides presented at WIRE 2026 in Nairobi, available to download as PDF.">
+  <section class="container-page pt-14 sm:pt-20">
+    <p class="eyebrow">WIRE 2026 · Presentations</p>
+    <h1 class="mt-4 max-w-4xl text-[clamp(2.75rem,8vw,5.5rem)] leading-[0.96] font-medium tracking-[-0.045em] text-forest">Presentations</h1>
+    <p class="mt-6 max-w-3xl text-xl leading-snug text-ink-soft">Slides shared by speakers in the open sessions of WIRE 2026, as PDF. Personal details and sensitive case material have been blurred or removed. Restricted access meetings are not published.</p>
+  </section>
+
+  <section class="container-page mt-14">
+    {byDay.length === 0 ? (
+      <div class="rounded-[1.75rem] bg-white/70 p-8 ring-1 ring-forest/8 sm:p-10">
+        <h2 class="text-2xl font-medium text-forest">Slides are being prepared</h2>
+        <p class="mt-2 max-w-2xl text-ink-soft">Presentations will appear here as PDFs once speakers have agreed to share them. Meanwhile, see the <a href="/2026/programme">programme</a> for every session and speaker.</p>
+      </div>
+    ) : (
+      <div class="space-y-14">
+        {byDay.map((d) => (
+          <section aria-label={d.label}>
+            <h2 class="eyebrow">{d.label}</h2>
+            <ul class="mt-5 grid gap-3 md:grid-cols-2">
+              {d.items.map((p) => (
+                <li>
+                  <a href={`/documents/2026/presentations/${p.file}`} data-astro-prefetch="false" target="_blank" rel="noopener" data-tilt class="group flex h-full items-start gap-4 rounded-[1.25rem] bg-white/70 p-5 no-underline ring-1 ring-forest/8 transition-[background-color,box-shadow,translate] duration-300 hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_18px_40px_-24px_rgb(11_38_32/0.45)]">
+                    <span class="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand-100 text-brand-700"><Icon name="file" class="size-5" /></span>
+                    <span class="min-w-0 flex-1">
+                      <span class="block font-medium text-ink">{p.title}</span>
+                      <span class="mt-1 block text-sm text-ink-soft">{p.presenter ? `${p.presenter} · ${p.organization}` : p.organization}</span>
+                      <span class="mt-2 block text-xs text-muted">PDF{p.pages ? `, ${p.pages} pages` : ''}, {p.sizeMb.toFixed(1)} MB</span>
+                    </span>
+                    <Icon name="download" class="mt-1 size-4 shrink-0 text-brand-700" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    )}
+    <p class="mt-10 text-sm text-muted">Views in the presentations are those of the presenters. To ask for a presentation to be added or removed, write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+  </section>
+</Base>
