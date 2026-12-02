@@ -6,7 +6,7 @@ Public website for participants of the 10th Wildlife Inter-Regional Enforcement 
 | --- | --- | --- |
 | Website | `web/` | Astro + Tailwind. Hosted on Netlify. Reads content from Sanity. |
 | Content editor (Studio) | `studio/` | Sanity Studio. Built into the website at `/studio`; sign-in required. |
-| RAM timetable import | `tools/ram-schedule/` | Turns the RAM Excel schedule into the timetable shown at `/ram-timetable`. |
+| RAM timetable import | `tools/ram-schedule/` | Turned the RAM Excel schedule into the timetable that was shown at `/ram-timetable` (page taken down after the event, December 2026; the data stays in Sanity). |
 | Sample content | `seed/` | The verified content already loaded into Sanity, used for offline development. |
 | Guides | `docs/` | Editor guides, deployment, checklists and handover. |
 
@@ -54,4 +54,4 @@ See [docs/cloudflare-deployment.md](docs/cloudflare-deployment.md) (the site is 
 
 ## Security in one paragraph
 
-The public website only ever reads **published** content. The only secret it holds is a read-only Sanity token used for editor previews, stored as a Netlify environment variable that never reaches the browser. No write token exists in this repository, the website, or Netlify. Approval switches in the Studio (documents, photo albums, people, partners) mean nothing appears publicly until someone ticks "approved". Restricted Access Meetings are shown as time blocks only in the programme; the website query never fetches their room, description or speakers. The separate RAM timetable page shows countries, agencies, tables and languages, with people's names removed on import (see [docs/ram-timetables.md](docs/ram-timetables.md)).
+The public website only ever reads **published** content. The only secret it holds is a read-only Sanity token used for editor previews, stored as a Netlify environment variable that never reaches the browser. No write token exists in this repository, the website, or Netlify. Approval switches in the Studio (documents, photo albums, people, partners) mean nothing appears publicly until someone ticks "approved". Restricted Access Meetings are shown as time blocks only in the programme; the website query never fetches their room, description or speakers. The separate RAM timetable page (taken down in December 2026, its old links now go to the homepage) showed countries, agencies, tables and languages, with people's names removed on import (see [docs/ram-timetables.md](docs/ram-timetables.md)).

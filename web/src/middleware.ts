@@ -5,7 +5,8 @@ import {isValidPreviewToken, PREVIEW_COOKIE} from './lib/preview.server'
 const frameAncestors = ["'self'", 'https://*.sanity.studio', PUBLIC_SANITY_STUDIO_URL].filter(Boolean).join(' ')
 
 // Old addresses under renamed pages (see `redirects` in astro.config.mjs).
-const RENAMED: Record<string, string> = {programme: '/agenda', resources: '/downloads'}
+// The restricted access meeting timetable was taken down after the event (December 2026).
+const RENAMED: Record<string, string> = {programme: '/agenda', resources: '/downloads', 'ram-timetable': '/'}
 
 export const onRequest = defineMiddleware(async (context, next) => {
   const renamed = RENAMED[context.url.pathname.split('/')[1]]
