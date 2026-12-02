@@ -1,7 +1,7 @@
 import type {APIRoute} from 'astro'
 import {fetchContent, Q} from '../lib/content'
 
-const PAGES = ['/', '/editions', '/about', '/contact', '/2026', '/2026/programme', '/2026/outcomes', '/2026/gender-survey', '/2026/documents', '/2026/gallery', '/2027']
+const PAGES = ['/', '/editions', '/about', '/contact', '/2026', '/2026/programme', '/2026/outcomes', '/2026/presentations', '/2026/gender-survey', '/2026/documents', '/2026/gallery', '/2027', '/privacy', '/terms']
 
 export const GET: APIRoute = async ({site}) => {
   const data = await fetchContent<{albums: Array<{slug: string; _updatedAt?: string}>}>(Q.SITEMAP_QUERY)

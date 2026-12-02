@@ -1,7 +1,10 @@
 ---
+export const prerender = true
 // WIRE 2026 · Nairobi: the edition overview (what happened and what came out of it).
 import Site from '../../layouts/Site.astro'
 import Icon from '../../components/Icon.astro'
+import EditionCard from '../../components/EditionCard.astro'
+import Photo from '../../components/Photo.astro'
 import {EDITIONS, editionDates, nextEdition, WIRE_2026} from '../../lib/editions'
 
 const edition = EDITIONS.find((e) => e.year === '2026')!
@@ -36,7 +39,7 @@ const agencyTones = ['bg-acacia', 'bg-brand-700', 'bg-un', 'bg-[#c08a3e]', 'bg-i
   </section>
 
   <figure class="container-page mt-12">
-    <img src="/images/wildlife/buffalo.jpg" alt="A Cape buffalo in tall grass" class="aspect-[4/3] w-full rounded-[1.75rem] object-cover sm:aspect-[21/8]" />
+    <Photo name="buffalo" eager sizes="(min-width: 1280px) 76rem, 100vw" class="aspect-[4/3] w-full rounded-[1.75rem] object-cover object-[50%_40%] sm:aspect-[21/8]" />
   </figure>
 
   <section class="container-page mt-16" aria-labelledby="facts">
@@ -139,14 +142,7 @@ const agencyTones = ['bg-acacia', 'bg-brand-700', 'bg-un', 'bg-[#c08a3e]', 'bg-i
 
   {nextEdition && (
     <section class="container-page mt-24">
-      <a href={`/${nextEdition.year}`} class="group relative isolate flex min-h-64 items-end overflow-hidden rounded-[1.75rem] p-4 no-underline sm:p-6">
-        <img src={nextEdition.image} alt="" class="absolute inset-0 -z-10 size-full object-cover" loading="lazy" />
-        <div class="glass rounded-[1.25rem] p-5 sm:p-6">
-          <p class="text-xs font-medium tracking-[0.14em] text-ink-soft uppercase">Next edition</p>
-          <p class="mt-1.5 text-3xl font-medium tracking-[-0.03em] text-ink">WIRE {nextEdition.year} · {nextEdition.city}</p>
-          <p class="mt-1 text-sm text-ink-soft">{nextEdition.host}. Dates to be announced.</p>
-        </div>
-      </a>
+      <EditionCard edition={nextEdition} wide />
     </section>
   )}
 </Site>

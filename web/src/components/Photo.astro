@@ -1,0 +1,25 @@
+---
+// A responsive wildlife photo (WebP at 800/1400/2200 px). Lazy unless `eager`.
+import {PHOTOS, photoSrc, photoSrcSet, type PhotoName} from '../lib/photos'
+interface Props {
+  name: PhotoName
+  class?: string
+  sizes?: string
+  eager?: boolean
+  decorative?: boolean
+}
+const {name, class: className, sizes = '100vw', eager = false, decorative = false} = Astro.props
+const p = PHOTOS[name]
+---
+<img
+  src={photoSrc(name)}
+  srcset={photoSrcSet(name)}
+  sizes={sizes}
+  alt={decorative ? '' : p.alt}
+  width="1400"
+  height={Math.round(1400 / p.ratio)}
+  loading={eager ? 'eager' : 'lazy'}
+  decoding="async"
+  fetchpriority={eager ? 'high' : undefined}
+  class={className}
+/>

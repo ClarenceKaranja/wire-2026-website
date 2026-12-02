@@ -13,29 +13,35 @@
   --color-brand-950: #050607;
   --color-brand-900: #0b0c0e;
   --color-brand-800: #0b0c0e;
-  --color-brand-700: #0072ae;
-  --color-brand-600: #0072ae;
-  --color-brand-200: #cce9f7;
-  --color-brand-100: #e3f3fb;
-  --color-brand-50: #f1f9fd;
+  /* Accent: a deep teal that sits with the mint palette and passes AA on white and mint. */
+  --color-brand-700: #0b6e5c;
+  --color-brand-600: #0b7a66;
+  --color-brand-200: #bfe3d6;
+  --color-brand-100: #dcf0e8;
+  --color-brand-50: #eef8f3;
 
   --color-paper: #ffffff;
-  --color-sand: #f4f6f8;
-  --color-line: #e3e6ea;
-  --color-ink: #0b0c0e;
-  --color-ink-soft: #2e3338;
-  --color-muted: #5c6670;
+  --color-sand: #e7f3ed;
+  --color-line: #d6e6de;
+  --color-ink: #0d1f1a;
+  --color-ink-soft: #2c403a;
+  --color-muted: #566a63;
   --color-amber-ink: #7a4b00;
   --color-amber-soft: #fdf3dc;
   --color-alert: #a3231d;
   --color-alert-soft: #fcebea;
 
-  /* Main-site landing page: warm savanna tones (WIRE reference site, 2026 redesign). */
-  --color-savanna: #f3ede2;
-  --color-savanna-deep: #e8dfcf;
-  --color-acacia: #2f4a3a;
-  --color-acacia-ink: #1f3328;
-  --color-dusk: #14110d;
+  /* Mint palette (December 2026 redesign): calm mint grounds, deep forest green for
+     headings and the footer, and a dusk tone for photo overlays. */
+  --color-mint: #eef7f2;
+  --color-mint-deep: #dcefe5;
+  --color-savanna: #eef7f2;
+  --color-forest: #12372e;
+  --color-forest-deep: #0b2620;
+  --color-acacia: #1d4d40;
+  --color-acacia-ink: #12372e;
+  --color-gold: #c99a4b;
+  --color-dusk: #0e1a16;
 
   --animate-rise: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   @keyframes rise {
@@ -56,7 +62,7 @@
     scroll-padding-top: 6rem;
   }
   body {
-    @apply bg-paper text-ink font-sans antialiased;
+    @apply bg-mint text-ink font-sans antialiased;
     font-size: 1.0625rem;
     line-height: 1.6;
     font-optical-sizing: auto;
@@ -103,10 +109,10 @@
   @apply inline-flex items-center justify-center gap-2 px-5 py-3 font-display text-sm font-medium no-underline transition-colors;
 }
 @utility btn-primary {
-  @apply btn bg-ink text-white hover:bg-brand-700 hover:text-white;
+  @apply btn bg-forest text-white hover:bg-brand-700 hover:text-white;
 }
 @utility btn-secondary {
-  @apply btn border border-ink text-ink hover:bg-ink hover:text-white;
+  @apply btn border border-forest text-forest hover:bg-forest hover:text-white;
 }
 @utility btn-quiet {
   @apply btn px-0 py-1 text-ink hover:text-brand-700;
@@ -149,14 +155,14 @@
 /* Frosted glass, kept subtle (macOS/iOS style). Solid fallbacks when the
    browser can't blur or the visitor asked for less transparency. */
 @utility glass {
-  background: rgb(255 255 255 / 0.72);
-  border: 1px solid rgb(255 255 255 / 0.6);
-  box-shadow: 0 1px 0 rgb(255 255 255 / 0.5) inset, 0 10px 30px -12px rgb(20 17 13 / 0.18);
+  background: rgb(255 255 255 / 0.66);
+  border: 1px solid rgb(255 255 255 / 0.7);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.5) inset, 0 10px 30px -12px rgb(11 38 32 / 0.18);
   -webkit-backdrop-filter: blur(20px) saturate(170%);
   backdrop-filter: blur(20px) saturate(170%);
 }
 @utility glass-dark {
-  background: rgb(20 17 13 / 0.32);
+  background: rgb(11 38 32 / 0.3);
   border: 1px solid rgb(255 255 255 / 0.18);
   -webkit-backdrop-filter: blur(20px) saturate(160%);
   backdrop-filter: blur(20px) saturate(160%);
