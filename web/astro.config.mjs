@@ -40,6 +40,7 @@ export default defineConfig({
   redirects: {
     '/programme': '/agenda',
     '/resources': '/downloads',
+    '/ram-timetable': '/',
   },
   // The site does not use Astro sessions (no KV store needed on Cloudflare).
   session: false,
