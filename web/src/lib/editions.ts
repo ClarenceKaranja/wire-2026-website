@@ -86,10 +86,11 @@ export const WIRE_2026 = {
     {label: 'International organizations', pct: 10, color: '#c9892f'},
     {label: 'Civil society and private sector', pct: 7, color: '#3f78b8'},
   ],
-  // From the registration list (129 registered participants): gender and first-time attendance.
+  // Final report participant list (154 people), matched to registration answers for gender and
+  // first-time attendance: 113 of the 154 matched (75 men, 38 women; 80 first-timers).
   // Replace with final figures if UNODC has them for all 153 participants.
-  gender: {women: 35, men: 65, base: 'registered participants'},
-  firstTime: 70,
+  gender: {women: 34, men: 66, base: 'participants'},
+  firstTime: 71,
   satisfaction: [
     {label: 'Relevance of topics', pct: 95},
     {label: 'Networking opportunities', pct: 95},
