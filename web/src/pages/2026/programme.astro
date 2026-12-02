@@ -5,18 +5,30 @@ import SessionItem from '../../components/SessionItem.astro'
 import EmptyState from '../../components/EmptyState.astro'
 import Icon from '../../components/Icon.astro'
 import {fetchContent, Q} from '../../lib/content'
-import {formatDate, nairobiToday, TZ_LABEL} from '../../lib/time'
+import {formatDate, TZ_LABEL} from '../../lib/time'
 import {downloadUrl, fileLabel, fileSize} from '../../lib/format'
 
 const preview = Astro.locals.preview
 const data = await fetchContent<any>(Q.PROGRAMME_QUERY, preview)
 const page = data.page ?? {}
-const days: any[] = data.days ?? []
+// WIRE 2026 has been held: show the programme as it ran (no cancelled items, no planning badges).
+// Descriptions were written before the event ("This panel will explore ..."), so they are put in the
+// past tense here, and practical notes (dress code, dinner arrangements) are left out.
+const PAST: Record<string, string> = {showcase: 'showcased', highlight: 'highlighted', explore: 'explored', discuss: 'discussed', present: 'presented', examine: 'examined', review: 'reviewed', focus: 'focused'}
+const toPast = (text: string) => text.replace(/\b(This (?:panel|session|side event)) will (\w+)/g, (_, who, verb) => `${who} ${PAST[verb] ?? `${verb.replace(/e$/, '')}ed`}`)
+const LOGISTICS = ['meal', 'break', 'registration', 'networking', 'visit']
+const asHeld = (s: any) => ({
+  ...s,
+  description: LOGISTICS.includes(s.sessionType)
+    ? undefined
+    : s.description?.map((b: any) => (b._type === 'block' ? {...b, children: b.children?.map((c: any) => (c.text ? {...c, text: toPast(c.text)} : c))} : b)),
+})
+const days: any[] = (data.days ?? []).map((d: any) => ({...d, sessions: (d.sessions ?? []).filter((s: any) => s.status !== 'cancelled').map(asHeld)}))
+const restrictedNote = 'Closed-door meetings between delegations, arranged in advance. Meeting schedules were shared only with the delegations concerned and are not published.'
 const agenda = page.agenda
 const LANGUAGE_NAMES: Record<string, {label: string; lang: string}> = {French: {label: 'Français', lang: 'fr'}, Portuguese: {label: 'Português', lang: 'pt'}}
 const translations: any[] = (data.translations ?? []).filter((t: any) => t.file?.url && LANGUAGE_NAMES[t.language])
-const today = nairobiToday()
-const defaultDay = days.find((d) => d.date === today)?._id ?? days[0]?._id
+const defaultDay = days[0]?._id
 ---
 <Base title="Programme" description="The four-day programme of WIRE 2026, held in Nairobi from 3 to 6 November 2026.">
   <PageHeader eyebrow="WIRE 2026 · Programme" title="The programme, as held" lead="Four days in Nairobi: two days of plenary sessions and panels, then two days of restricted access meetings between delegations.">
@@ -36,17 +48,17 @@ const defaultDay = days.find((d) => d.date === today)?._id ?? days[0]?._id
           <span class="text-muted"> ({fileLabel(translations[0].file.extension)})</span>
         </p>
       )}
-      <p class="inline-flex items-center gap-2 text-sm text-muted"><Icon name="clock" class="size-4" />All times are {TZ_LABEL}.</p>
+      <p class="inline-flex items-center gap-2 text-sm text-muted"><Icon name="clock" class="size-4" />All times were {TZ_LABEL}.</p>
     </div>
   </PageHeader>
 
   <div class="container-page pb-10">
     {days.length === 0 ? (
-      <EmptyState icon="calendar" title="The agenda will be published soon">Please check back, or download the agenda from <a href="/2026/documents">Documents</a>.</EmptyState>
+      <EmptyState icon="calendar" title="Programme">Download the agenda from <a href="/2026/documents">Documents</a>.</EmptyState>
     ) : (
       <div data-programme data-default-day={defaultDay}>
         <!-- Day tabs (enhanced with JavaScript; without it, all days are listed in full) -->
-        <div class="sticky top-[7.4rem] z-30 -mx-4 border-b border-line bg-paper/90 px-4 backdrop-blur-xl sm:top-[7.4rem] sm:mx-0 sm:px-0">
+        <div class="sticky top-[7.4rem] z-30 -mx-4 border-b border-line bg-mint/85 px-4 backdrop-blur-xl sm:top-[7.4rem] sm:mx-0 sm:px-0">
           <div role="tablist" aria-label="Agenda days" class="flex gap-1 overflow-x-auto" data-tablist hidden>
             {days.map((d) => (
               <button
@@ -57,7 +69,7 @@ const defaultDay = days.find((d) => d.date === today)?._id ?? days[0]?._id
                 aria-selected="false"
                 tabindex="-1"
                 data-tab={d._id}
-                class="group shrink-0 border-b-2 border-transparent py-3.5 pr-8 text-left aria-selected:border-un"
+                class="group shrink-0 border-b-2 border-transparent py-3.5 pr-8 text-left aria-selected:border-brand-700"
               >
                 <span class="block text-base font-medium text-muted group-aria-selected:text-ink">{d.label}</span>
                 <span class="block text-xs whitespace-nowrap text-muted">{formatDate(d.date, {weekday: 'short', day: 'numeric', month: 'short'})}</span>
@@ -72,11 +84,11 @@ const defaultDay = days.find((d) => d.date === today)?._id ?? days[0]?._id
             </h2>
             {d.summary && <p class="mt-2 max-w-3xl text-ink-soft">{d.summary}</p>}
             {d.sessions?.length ? (
-              <ol class="mt-8 border-t border-ink">
-                {d.sessions.map((s: any) => <SessionItem session={s} date={d.date} restrictedNote={page.restrictedNote} />)}
+              <ol class="mt-8 border-t border-forest/40">
+                {d.sessions.map((s: any) => <SessionItem session={s} date={d.date} restrictedNote={restrictedNote} past />)}
               </ol>
             ) : (
-              <p class="mt-4 text-ink-soft">Sessions for this day will be published soon.</p>
+              <p class="mt-4 text-ink-soft">Restricted access meetings between delegations.</p>
             )}
           </section>
         ))}
@@ -115,16 +127,5 @@ const defaultDay = days.find((d) => d.date === today)?._id ?? days[0]?._id
     const initial = tabs.some((t) => t.dataset.tab === fromHash) ? fromHash : root.dataset.defaultDay || tabs[0]?.dataset.tab
     if (initial) select(initial, false, false)
 
-    // Highlight the session happening now (times are fixed Nairobi instants).
-    const markNow = () => {
-      const now = Date.now()
-      root.querySelectorAll<HTMLElement>('.session').forEach((el) => {
-        const on = now >= Date.parse(el.dataset.start!) && now < Date.parse(el.dataset.end!)
-        el.classList.toggle('bg-brand-50', on)
-        el.querySelector('[data-now-badge]')?.classList.toggle('hidden', !on)
-      })
-    }
-    markNow()
-    setInterval(markNow, 60_000)
   }
 </script>

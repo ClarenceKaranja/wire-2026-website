@@ -1,9 +1,29 @@
 ---
 // wireforum.org: the main WIRE site. Explains WIRE and links to each year's edition.
+export const prerender = true
 import Site from '../layouts/Site.astro'
 import Icon from '../components/Icon.astro'
-import {CONTACT_EMAIL, EDITIONS, editionDates, editionPath, latestHeld, nextEdition, WIRE_2026} from '../lib/editions'
+import Photo from '../components/Photo.astro'
+import EditionCard from '../components/EditionCard.astro'
+import {CONTACT_EMAIL, EDITIONS, editionPath, latestHeld, nextEdition, WIRE_2026} from '../lib/editions'
+import {PHOTOS, type PhotoName} from '../lib/photos'
 
+const slides: {name: PhotoName; position: string}[] = [
+  {name: 'elephants', position: 'object-[50%_45%]'},
+  {name: 'cheetah', position: 'object-[60%_50%]'},
+  {name: 'lions', position: 'object-[50%_50%]'},
+  {name: 'giraffe', position: 'object-[50%_35%]'},
+  {name: 'leopard-branch', position: 'object-[50%_45%]'},
+]
+const y = latestHeld.year
+const quick = [
+  {href: `/${y}/outcomes`, icon: 'file', title: 'Outcomes and final report', text: 'Highlights of each day, the evaluation and the report.'},
+  {href: `/${y}/programme`, icon: 'calendar', title: 'Programme', text: 'Every session and speaker across the four days.'},
+  {href: `/${y}/presentations`, icon: 'video', title: 'Presentations', text: 'Slides shared by speakers, as PDF.'},
+  {href: `/${y}/gender-survey`, icon: 'users', title: 'Gender survey results', text: 'What 106 practitioners told us about gender and wildlife crime.'},
+  {href: `/${y}/gallery`, icon: 'image', title: 'Photos', text: 'Moments from the forum in Nairobi.'},
+  {href: `/${y}/documents`, icon: 'download', title: 'Documents', text: 'Concept note, agenda and other papers.'},
+] as const
 const pillars = [
   {title: 'Share what is happening', text: 'Information on ongoing and emerging wildlife trafficking trends, routes and methods, shared between the regions that see them.'},
   {title: 'Work real cases', text: 'Restricted access meetings where agencies review active cases, mutual legal assistance and follow-up on seizures.'},
@@ -11,39 +31,77 @@ const pillars = [
 ]
 ---
 <Site overlay tone="savanna">
-  <section class="relative isolate flex min-h-[92svh] items-end overflow-hidden bg-dusk text-white">
-    <img src="/images/wildlife/elephant.jpg" alt="" class="absolute inset-0 -z-10 size-full object-cover object-[50%_35%]" fetchpriority="high" />
-    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-dusk/45 via-dusk/35 to-dusk/90 sm:via-dusk/10 sm:to-dusk/85" aria-hidden="true"></div>
+  <section class="relative isolate flex min-h-[92svh] items-end overflow-hidden bg-dusk text-white" data-hero>
+    <div class="absolute inset-0 -z-10" aria-hidden="true">
+      {slides.map((s, i) => (
+        <div class:list={['hero-slide absolute inset-0', i === 0 && 'is-active']} data-slide={i} data-credit={PHOTOS[s.name].author}>
+          <Photo name={s.name} eager={i === 0} decorative class={`size-full object-cover ${s.position}`} />
+        </div>
+      ))}
+    </div>
+    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-dusk/45 via-dusk/25 to-dusk/90 sm:via-dusk/5 sm:to-dusk/80" aria-hidden="true"></div>
+    <div class="absolute inset-0 -z-10 hidden bg-gradient-to-r from-dusk/55 via-dusk/15 to-transparent sm:block" aria-hidden="true"></div>
     <div class="container-page pt-32 pb-14 sm:pb-20">
-      <p class="animate-rise text-xs font-medium tracking-[0.2em] text-white/80 uppercase">Wildlife Inter-Regional Enforcement Forum</p>
+      <p class="animate-rise text-xs font-medium tracking-[0.2em] text-white/85 uppercase">Wildlife Inter-Regional Enforcement Forum</p>
       <h1 class="mt-5 animate-rise text-[clamp(5rem,22vw,12rem)] leading-[0.85] font-medium tracking-[-0.055em] text-white [animation-delay:80ms]">WIRE</h1>
       <p class="mt-8 max-w-2xl animate-rise text-xl leading-snug text-white/90 [animation-delay:160ms] sm:text-2xl">
         Where wildlife law enforcement and criminal justice practitioners from Africa, Asia and beyond meet to take on wildlife crime together.
       </p>
       <div class="mt-10 flex animate-rise flex-wrap gap-3 [animation-delay:240ms]">
         <a href={editionPath(latestHeld)} class="glass inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium text-ink no-underline hover:text-ink">
-          WIRE {latestHeld.year} · {latestHeld.city}<Icon name="arrow" class="size-4" />
+          Explore WIRE {latestHeld.year} · {latestHeld.city}<Icon name="arrow" class="size-4" />
         </a>
-        <a href="/about" class="glass-dark inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium text-white no-underline hover:text-white">About WIRE</a>
+        <a href="/about" class="glass-dark inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium text-white no-underline hover:text-white">What is WIRE?</a>
       </div>
-      {nextEdition && (
-        <a href={editionPath(nextEdition)} class="glass-dark mt-12 inline-flex animate-rise items-center gap-3 rounded-2xl px-4 py-3 text-white no-underline [animation-delay:300ms] hover:text-white sm:absolute sm:right-12 sm:bottom-20 sm:mt-0">
-          <span class="rounded-full bg-un px-2 py-0.5 text-[0.7rem] font-semibold tracking-[0.08em] text-ink uppercase">Next</span>
-          <span class="text-sm"><strong class="font-semibold">WIRE {nextEdition.year} · {nextEdition.city}</strong></span>
-          <Icon name="arrow" class="size-4" />
-        </a>
-      )}
+      <div class="mt-12 flex flex-wrap items-end justify-between gap-6">
+        {nextEdition && (
+          <a href={editionPath(nextEdition)} class="glass-dark inline-flex animate-rise items-center gap-3 rounded-2xl px-4 py-3 text-white no-underline [animation-delay:300ms] hover:text-white">
+            <span class="rounded-full bg-brand-200 px-2 py-0.5 text-[0.7rem] font-semibold tracking-[0.08em] text-forest uppercase">Next</span>
+            <span class="text-sm"><strong class="font-semibold">WIRE {nextEdition.year} · {nextEdition.city}</strong></span>
+            <Icon name="arrow" class="size-4" />
+          </a>
+        )}
+        <div class="flex items-center gap-4 text-xs text-white/70">
+          <span>Photo: <span data-credit-name>{PHOTOS[slides[0].name].author}</span> / Unsplash</span>
+          <span class="flex gap-1.5" aria-hidden="true">
+            {slides.map((_, i) => <span class:list={['hero-dot h-1.5 rounded-full bg-white/40 transition-all duration-500', i === 0 ? 'w-5 bg-white' : 'w-1.5']} data-dot={i}></span>)}
+          </span>
+        </div>
+      </div>
     </div>
   </section>
 
+  <section class="container-page pt-16 sm:pt-20" aria-labelledby="find">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="eyebrow">WIRE {y} · {latestHeld.city}</p>
+        <h2 id="find" class="mt-2 text-3xl font-medium tracking-[-0.03em] text-forest sm:text-4xl">Find what you need</h2>
+      </div>
+      <a href={editionPath(latestHeld)} class="inline-flex items-center gap-1.5 text-sm font-medium text-brand-700 no-underline hover:text-forest">WIRE {y} overview<Icon name="arrow" class="size-4" /></a>
+    </div>
+    <ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {quick.map((q) => (
+        <li>
+          <a href={q.href} class="group flex h-full items-start gap-4 rounded-[1.25rem] bg-white/70 p-5 no-underline ring-1 ring-forest/8 transition-[background-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_18px_40px_-24px_rgb(11_38_32/0.45)]">
+            <span class="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand-100 text-brand-700"><Icon name={q.icon} class="size-5" /></span>
+            <span class="min-w-0">
+              <span class="flex items-center gap-1.5 font-medium text-ink">{q.title}<Icon name="arrow" class="size-3.5 text-brand-700 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" /></span>
+              <span class="mt-1 block text-sm text-ink-soft">{q.text}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
   <section class="container-page pt-20 sm:pt-28" aria-labelledby="glance">
-    <h2 id="glance" class="text-xs font-medium tracking-[0.16em] text-acacia/80 uppercase">WIRE {latestHeld.year} at a glance</h2>
+    <h2 id="glance" class="eyebrow">WIRE {y} at a glance</h2>
     <dl class="mt-8 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
       {WIRE_2026.facts.map((f) => (
-        <div class="border-t border-acacia/20 pt-5">
+        <div class="border-t border-forest/15 pt-5">
           <dt class="sr-only">{f.label}</dt>
           <dd>
-            <span class="block text-6xl font-light tracking-[-0.04em] text-acacia-ink sm:text-7xl">{f.value}</span>
+            <span class="block text-6xl font-light tracking-[-0.04em] text-forest sm:text-7xl">{f.value}</span>
             <span class="mt-2 block text-ink-soft">{f.label}</span>
           </dd>
         </div>
@@ -53,42 +111,26 @@ const pillars = [
 
   <section class="container-page pt-24 sm:pt-32" aria-labelledby="editions">
     <div class="flex items-end justify-between gap-6">
-      <h2 id="editions" class="text-4xl font-medium tracking-[-0.03em] text-acacia-ink sm:text-5xl">Editions</h2>
-      <a href="/editions" class="hidden text-sm font-medium text-acacia no-underline hover:text-brand-700 sm:inline-flex sm:items-center sm:gap-1.5">All editions<Icon name="arrow" class="size-4" /></a>
+      <h2 id="editions" class="text-4xl font-medium tracking-[-0.03em] text-forest sm:text-5xl">Editions</h2>
+      <a href="/editions" class="inline-flex items-center gap-1.5 text-sm font-medium text-brand-700 no-underline hover:text-forest">All editions<Icon name="arrow" class="size-4" /></a>
     </div>
     <ul class="mt-10 grid gap-6 md:grid-cols-2">
-      {EDITIONS.map((e) => (
-        <li>
-          <a href={editionPath(e)} class="group relative isolate block overflow-hidden rounded-[1.75rem] no-underline shadow-[0_30px_60px_-30px_rgb(20_17_13/0.45)]">
-            <img src={e.image} alt={e.imageAlt} loading="lazy" class="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
-            <div class="glass absolute inset-x-3 bottom-3 rounded-[1.25rem] p-5 sm:inset-x-4 sm:bottom-4 sm:p-6">
-              <p class="text-xs font-medium tracking-[0.14em] text-ink-soft uppercase">
-                {e.status === 'upcoming' ? 'Next edition' : `${e.ordinal} edition · held`}
-              </p>
-              <p class="mt-1.5 text-3xl font-medium tracking-[-0.03em] text-ink">WIRE {e.year} · {e.city}</p>
-              <p class="mt-1 text-sm text-ink-soft">{editionDates(e)} · {e.host.replace(/^Hosted by /, '')}</p>
-              <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-brand-700">
-                {e.status === 'upcoming' ? 'What we know so far' : 'View edition'}<Icon name="arrow" class="size-4 transition-transform group-hover:translate-x-1" />
-              </span>
-            </div>
-          </a>
-        </li>
-      ))}
+      {EDITIONS.map((e) => <li><EditionCard edition={e} /></li>)}
     </ul>
   </section>
 
   <section class="container-page pt-24 sm:pt-32" aria-labelledby="what">
     <div class="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
       <div>
-        <h2 id="what" class="text-4xl font-medium tracking-[-0.03em] text-acacia-ink sm:text-5xl">It takes a network to defeat a network</h2>
+        <h2 id="what" class="text-4xl font-medium tracking-[-0.03em] text-forest sm:text-5xl">It takes a network to defeat a network</h2>
         <p class="mt-6 max-w-md text-lg text-ink-soft">WIRE is an annual forum, organized by UNODC, for the agencies that investigate, prosecute and adjudicate wildlife and forest crime across regions.</p>
-        <a href="/about" class="mt-6 inline-flex items-center gap-1.5 font-medium text-acacia no-underline hover:text-brand-700">More about WIRE<Icon name="arrow" class="size-4" /></a>
+        <a href="/about" class="mt-6 inline-flex items-center gap-1.5 font-medium text-brand-700 no-underline hover:text-forest">More about WIRE<Icon name="arrow" class="size-4" /></a>
       </div>
       <ul class="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
         {pillars.map((p, i) => (
-          <li class="rounded-[1.25rem] bg-white/60 p-6 ring-1 ring-acacia/10">
-            <p class="text-sm text-acacia/70 tabular-nums">0{i + 1}</p>
-            <h3 class="mt-2 text-xl font-medium text-acacia-ink">{p.title}</h3>
+          <li class="rounded-[1.25rem] bg-white/70 p-6 ring-1 ring-forest/8">
+            <p class="text-sm text-brand-700 tabular-nums">0{i + 1}</p>
+            <h3 class="mt-2 text-xl font-medium text-forest">{p.title}</h3>
             <p class="mt-2 text-ink-soft">{p.text}</p>
           </li>
         ))}
@@ -97,11 +139,45 @@ const pillars = [
   </section>
 
   <section class="container-page pt-24 sm:pt-32">
-    <div class="relative isolate overflow-hidden rounded-[1.75rem] bg-acacia px-6 py-12 text-white sm:px-12 sm:py-16">
-      <img src="/images/wildlife/impala.jpg" alt="" class="absolute inset-y-0 right-0 -z-10 hidden h-full w-1/2 object-cover object-[70%_50%] opacity-40 [mask-image:linear-gradient(to_right,transparent,black_60%)] md:block" />
+    <div class="relative isolate overflow-hidden rounded-[1.75rem] bg-forest px-6 py-12 text-white sm:px-12 sm:py-16">
+      <Photo name="leopard-leaves" decorative sizes="(min-width: 768px) 40rem, 1px" class="absolute inset-y-0 right-0 -z-10 hidden h-full w-1/2 object-cover object-[60%_40%] opacity-50 [mask-image:linear-gradient(to_right,transparent,black_60%)] md:block" />
       <h2 class="max-w-xl text-3xl font-medium tracking-[-0.03em] text-white sm:text-4xl">Contact the WIRE team</h2>
       <p class="mt-4 max-w-lg text-white/80">Questions about WIRE, past reports or taking part in a future edition.</p>
       <a href={`mailto:${CONTACT_EMAIL}`} class="glass mt-8 inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium text-ink no-underline hover:text-ink"><Icon name="mail" class="size-4" />{CONTACT_EMAIL}</a>
     </div>
   </section>
 </Site>
+<style>
+  .hero-slide { opacity: 0; transition: opacity 1.6s ease; }
+  .hero-slide.is-active { opacity: 1; }
+  .hero-slide.is-active img { animation: hero-drift 9s ease-out both; }
+  @keyframes hero-drift { from { transform: scale(1.06); } to { transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-slide { transition: none; }
+    .hero-slide.is-active img { animation: none; }
+  }
+</style>
+<script>
+  const hero = document.querySelector<HTMLElement>('[data-hero]')
+  const slides = [...document.querySelectorAll<HTMLElement>('[data-slide]')]
+  const dots = [...document.querySelectorAll<HTMLElement>('[data-dot]')]
+  const credit = document.querySelector<HTMLElement>('[data-credit-name]')
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (hero && slides.length > 1 && !still) {
+    let i = 0
+    const show = (n: number) => {
+      slides[i].classList.remove('is-active')
+      dots[i]?.classList.remove('w-5', 'bg-white')
+      dots[i]?.classList.add('w-1.5')
+      i = n
+      slides[i].classList.add('is-active')
+      dots[i]?.classList.remove('w-1.5')
+      dots[i]?.classList.add('w-5', 'bg-white')
+      if (credit) credit.textContent = slides[i].dataset.credit ?? ''
+    }
+    // Start rotating only after the first photo is in, so it never competes with it for bandwidth.
+    window.addEventListener('load', () => {
+      setInterval(() => { if (!document.hidden) show((i + 1) % slides.length) }, 7000)
+    })
+  }
+</script>

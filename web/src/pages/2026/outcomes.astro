@@ -4,6 +4,7 @@
 // is approved in Sanity (English, French and Portuguese versions side by side).
 import Base from '../../layouts/Base.astro'
 import Icon from '../../components/Icon.astro'
+import EditionCard from '../../components/EditionCard.astro'
 import {fetchContent, Q} from '../../lib/content'
 import {downloadUrl, fileLabel, fileSize} from '../../lib/format'
 import {nextEdition, WIRE_2026} from '../../lib/editions'
@@ -114,14 +115,7 @@ const suggestions = [
 
   {nextEdition && (
     <section class="container-page mt-24">
-      <a href={`/${nextEdition.year}`} class="group relative isolate flex min-h-72 items-end overflow-hidden rounded-[1.75rem] p-4 no-underline sm:p-6">
-        <img src={nextEdition.image} alt="" class="absolute inset-0 -z-10 size-full object-cover" loading="lazy" />
-        <div class="glass rounded-[1.25rem] p-5 sm:p-6">
-          <p class="text-xs font-medium tracking-[0.14em] text-ink-soft uppercase">Next edition</p>
-          <p class="mt-1.5 text-3xl font-medium tracking-[-0.03em] text-ink">WIRE {nextEdition.year} · {nextEdition.city}</p>
-          <p class="mt-1 text-sm text-ink-soft">{nextEdition.host}. Dates to be announced.</p>
-        </div>
-      </a>
+      <EditionCard edition={nextEdition} wide />
     </section>
   )}
 </Base>

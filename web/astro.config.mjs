@@ -50,6 +50,8 @@ export default defineConfig({
   // The site does not use Astro sessions (no KV store needed on Cloudflare).
   session: false,
   trailingSlash: 'ignore',
+  // Pre-built pages are written as page.html, so /privacy is served without a redirect to /privacy/.
+  build: {format: 'file'},
   compressHTML: true,
   security: {checkOrigin: true},
   devToolbar: {enabled: false},

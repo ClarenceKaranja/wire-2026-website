@@ -1,14 +1,16 @@
 ---
+export const prerender = true
 // WIRE 2027 · Hong Kong: the next edition. Details are added here as they are confirmed.
 import Site from '../../layouts/Site.astro'
 import Icon from '../../components/Icon.astro'
+import Photo from '../../components/Photo.astro'
 import {CONTACT_EMAIL, EDITIONS} from '../../lib/editions'
 
 const edition = EDITIONS.find((e) => e.year === '2027')!
 ---
 <Site title="WIRE 2027 · Hong Kong" description="The 11th WIRE Forum will be hosted by Hong Kong Customs in 2027. Dates and details to be announced.">
   <section class="relative isolate overflow-hidden bg-dusk text-white">
-    <img src={edition.image} alt="" class="absolute inset-0 -z-10 size-full object-cover opacity-70" />
+    <Photo name={edition.image} eager decorative class="absolute inset-0 -z-10 size-full object-cover opacity-80" />
     <div class="absolute inset-0 -z-10 bg-gradient-to-t from-dusk/90 via-dusk/40 to-dusk/20" aria-hidden="true"></div>
     <div class="container-page pt-28 pb-16 sm:pt-40 sm:pb-24">
       <p class="text-xs font-medium tracking-[0.2em] text-white/80 uppercase">Next edition · {edition.ordinal} WIRE Forum</p>

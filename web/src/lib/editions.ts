@@ -1,3 +1,5 @@
+import type {PhotoName} from './photos'
+
 // The WIRE editions shown on the main site (wireforum.org).
 // Phase 1 preview: kept in code. Phase 2 moves this into a Sanity "Edition"
 // document so editors can add a year without a code change.
@@ -14,8 +16,7 @@ export type Edition = {
   end?: string
   status: 'upcoming' | 'held'
   host: string
-  image: string
-  imageAlt: string
+  image: PhotoName
   summary: string
 }
 
@@ -27,8 +28,7 @@ export const EDITIONS: Edition[] = [
     country: 'China',
     status: 'upcoming',
     host: 'Hosted by Hong Kong Customs',
-    image: '/images/wildlife/leopard.jpg',
-    imageAlt: 'A leopard resting on a tree branch',
+    image: 'turtle',
     summary: 'Hong Kong Customs announced at the close of WIRE 2026 that it will host the next WIRE. Dates and details will follow.',
   },
   {
@@ -40,8 +40,7 @@ export const EDITIONS: Edition[] = [
     end: '2026-11-06',
     status: 'held',
     host: 'UNODC and the Office of the Director of Public Prosecutions of Kenya',
-    image: '/images/wildlife/rhino.jpg',
-    imageAlt: 'A white rhino walking towards the camera',
+    image: 'elephant',
     summary: '153 participants from 55 countries and territories met for four days of sessions and over 100 restricted access meetings.',
   },
 ]
