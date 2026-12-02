@@ -1,62 +1,107 @@
 ---
 import Base from '../../../layouts/Base.astro'
-import PageHeader from '../../../components/PageHeader.astro'
-import EmptyState from '../../../components/EmptyState.astro'
 import {fetchContent, Q} from '../../../lib/content'
 import {imageSrcSet, imageUrl} from '../../../lib/image'
 import Icon from '../../../components/Icon.astro'
+import {EVENT_PHOTOS_2026 as photos, eventPhotoSrc, eventPhotoSrcSet} from '../../../lib/event-photos'
 
 // Shared Google Drive folder with every photograph from the event.
 const PHOTOS_URL = 'https://drive.google.com/drive/folders/1zhNmNlGlDH6TNXMPb7wPkMtofefcz5r6?usp=sharing'
+const DAY_LABEL = ['', 'Day 1', 'Day 2', 'Day 3', 'Day 4']
 
 const albums = await fetchContent<any[]>(Q.ALBUMS_QUERY, Astro.locals.preview)
 ---
-<Base title="Photo gallery" description="Approved photographs from WIRE in Nairobi.">
-  <PageHeader eyebrow="Gallery" title="Photo gallery" lead="Approved photographs from WIRE, organized by activity.">
-    <div class="mt-8 border border-ink bg-sand p-6 sm:p-8">
-      <h2 class="text-2xl font-medium tracking-[-0.02em]">All the event photos</h2>
-      <p class="mt-2 max-w-2xl text-ink-soft">The full collection of WIRE photographs is in a shared Google Drive folder. You can view and download them there.</p>
-      <a href={PHOTOS_URL} target="_blank" rel="noopener" class="btn-primary mt-5">
-        <Icon name="image" class="size-4" />Open the photo folder<Icon name="external" class="size-4" />
-        <span class="sr-only">(opens Google Drive in a new tab)</span>
-      </a>
-      <ul class="mt-5 space-y-1 text-sm text-ink-soft">
-        <li lang="fr"><a href={PHOTOS_URL} target="_blank" rel="noopener" hreflang="fr">Toutes les photos de l’événement</a> sont disponibles dans un dossier Google Drive partagé.</li>
-        <li lang="pt"><a href={PHOTOS_URL} target="_blank" rel="noopener" hreflang="pt">Todas as fotografias do evento</a> estão disponíveis numa pasta partilhada do Google Drive.</li>
-      </ul>
-    </div>
-  </PageHeader>
-  <div class="container-page pt-12 pb-10 sm:pt-16">
-    {albums.length === 0 ? (
-      <EmptyState icon="image" title="No photographs yet">
-        Photographs from the opening ceremony, WIRE sessions, the Nairobi National Park visit and the closing will also be published here. In the meantime, all the photographs are in the <a href={PHOTOS_URL} target="_blank" rel="noopener">shared photo folder</a>.
-      </EmptyState>
-    ) : (
-      <ul class="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+<Base title="Photo gallery" description="Photographs from WIRE 2026 in Nairobi.">
+  <section class="container-page pt-14 sm:pt-20">
+    <p class="eyebrow">WIRE 2026 · Gallery</p>
+    <h1 class="mt-4 max-w-4xl text-[clamp(2.75rem,8vw,5.5rem)] leading-[0.96] font-medium tracking-[-0.045em] text-forest">Photo gallery</h1>
+    <p class="mt-6 max-w-3xl text-xl leading-snug text-ink-soft">Moments from four days in Nairobi: the opening, the panels, and the visit to Kenya Wildlife Service and Nairobi National Park.</p>
+  </section>
+
+  <section class="container-page mt-12" aria-label="Highlights">
+    <ul class="columns-1 gap-4 sm:columns-2 lg:columns-3 [&>li]:mb-4">
+      {photos.map((p, i) => (
+        <li class="break-inside-avoid">
+          <figure class="group overflow-hidden rounded-[1.5rem] bg-white/70 ring-1 ring-forest/8">
+            <button type="button" class="block w-full cursor-zoom-in" data-full={eventPhotoSrc(p.name)} data-caption={`${p.caption} · ${DAY_LABEL[p.day]}`} data-alt={p.alt} aria-label={`Enlarge: ${p.caption}`}>
+              <img
+                src={eventPhotoSrc(p.name, 800)}
+                srcset={eventPhotoSrcSet(p.name)}
+                sizes="(min-width: 1024px) 24rem, (min-width: 640px) 45vw, 100vw"
+                alt={p.alt}
+                width="800"
+                height={Math.round(800 / p.ratio)}
+                loading={i < 3 ? 'eager' : 'lazy'}
+                decoding="async"
+                class="w-full transition-transform duration-500 group-hover:scale-[1.02]"
+              />
+            </button>
+            <figcaption class="flex items-baseline justify-between gap-3 px-4 py-3 text-sm">
+              <span class="text-ink">{p.caption}</span>
+              <span class="shrink-0 text-xs text-muted">{DAY_LABEL[p.day]}</span>
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {albums.length > 0 && (
+    <section class="container-page mt-16" aria-labelledby="albums">
+      <h2 id="albums" class="text-3xl font-medium tracking-[-0.03em] text-forest">Albums</h2>
+      <ul class="mt-6 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
         {albums.map((a) => (
           <li>
             <a href={`/2026/gallery/${a.slug}`} class="group block no-underline">
-              <div class="overflow-hidden bg-sand">
+              <div class="overflow-hidden rounded-[1.25rem] bg-mint">
                 {a.cover?.asset && (
-                  <img
-                    src={imageUrl(a.cover, 640, 440)}
-                    srcset={imageSrcSet(a.cover, [400, 640, 960], 640 / 440)}
-                    sizes="(min-width: 1024px) 22rem, (min-width: 640px) 45vw, 100vw"
-                    alt=""
-                    width="640"
-                    height="440"
-                    loading="lazy"
-                    class="aspect-[640/440] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                  />
+                  <img src={imageUrl(a.cover, 640, 440)} srcset={imageSrcSet(a.cover, [400, 640, 960], 640 / 440)} sizes="(min-width: 1024px) 22rem, (min-width: 640px) 45vw, 100vw" alt="" width="640" height="440" loading="lazy" class="aspect-[640/440] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" />
                 )}
               </div>
-              <h2 class="mt-3 text-lg font-medium text-ink group-hover:text-brand-800 group-hover:underline">{a.title}</h2>
+              <h3 class="mt-3 text-lg font-medium text-ink group-hover:text-brand-800 group-hover:underline">{a.title}</h3>
               <p class="text-sm text-muted">{a.count} photo{a.count === 1 ? '' : 's'}{a.day?.label && ` · ${a.day.label}`}</p>
-              {a.description && <p class="mt-1 line-clamp-2 text-[0.95rem] text-ink-soft">{a.description}</p>}
             </a>
           </li>
         ))}
       </ul>
-    )}
-  </div>
+    </section>
+  )}
+
+  <section class="container-page mt-16">
+    <div class="flex flex-col gap-6 rounded-[1.75rem] bg-forest p-8 text-white sm:flex-row sm:items-center sm:justify-between sm:p-10">
+      <div>
+        <h2 class="text-2xl font-medium !text-white">All the event photos</h2>
+        <p class="mt-2 max-w-2xl text-white/80">The full collection is in a shared Google Drive folder, where you can view and download every photograph.</p>
+        <p class="mt-2 text-sm text-white/70"><span lang="fr">Toutes les photos de l’événement.</span> · <span lang="pt">Todas as fotografias do evento.</span></p>
+      </div>
+      <a href={PHOTOS_URL} target="_blank" rel="noopener" class="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-5 py-3 font-medium text-forest no-underline hover:bg-mint">
+        <Icon name="image" class="size-4" />Open the photo folder<Icon name="external" class="size-4" />
+        <span class="sr-only">(opens Google Drive in a new tab)</span>
+      </a>
+    </div>
+  </section>
+
+  <dialog id="lightbox" class="m-auto max-h-[92vh] max-w-[94vw] overflow-visible bg-transparent p-0 backdrop:bg-forest-deep/85 backdrop:backdrop-blur-sm">
+    <figure class="flex flex-col items-center">
+      <img id="lightbox-img" alt="" class="max-h-[82vh] max-w-[94vw] rounded-2xl object-contain" />
+      <figcaption id="lightbox-cap" class="mt-3 text-center text-sm text-white"></figcaption>
+    </figure>
+    <form method="dialog" class="absolute -top-2 right-0 sm:-right-12">
+      <button class="grid size-10 place-items-center rounded-full bg-white/90 text-forest" aria-label="Close">✕</button>
+    </form>
+  </dialog>
+  <script>
+    const dlg = document.getElementById('lightbox') as HTMLDialogElement
+    const img = document.getElementById('lightbox-img') as HTMLImageElement
+    const cap = document.getElementById('lightbox-cap') as HTMLElement
+    document.querySelectorAll<HTMLButtonElement>('[data-full]').forEach((b) =>
+      b.addEventListener('click', () => {
+        img.src = b.dataset.full!
+        img.alt = b.dataset.alt || ''
+        cap.textContent = b.dataset.caption || ''
+        dlg.showModal()
+      }),
+    )
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close() })
+  </script>
 </Base>

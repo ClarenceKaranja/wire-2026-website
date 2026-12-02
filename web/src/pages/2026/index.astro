@@ -4,7 +4,7 @@ export const prerender = true
 import Site from '../../layouts/Site.astro'
 import Icon from '../../components/Icon.astro'
 import EditionCard from '../../components/EditionCard.astro'
-import Photo from '../../components/Photo.astro'
+import {eventPhotoSrc, eventPhotoSrcSet} from '../../lib/event-photos'
 import {EDITIONS, editionDates, nextEdition, WIRE_2026} from '../../lib/editions'
 
 const edition = EDITIONS.find((e) => e.year === '2026')!
@@ -17,6 +17,7 @@ const takeaways = [
 ]
 const explore = [
   {href: '/2026/programme', title: 'Programme', text: 'Four days of sessions, as held'},
+  {href: '/2026/presentations', title: 'Presentations', text: 'Slides from the open panels, as PDF'},
   {href: '/2026/outcomes', title: 'Outcomes', text: 'Final report, evaluation and next steps'},
   {href: '/2026/gender-survey', title: 'Gender survey', text: 'Roles of women in wildlife and forest crime: 106 practitioners'},
   {href: '/2026/documents', title: 'Documents', text: 'Report in English, French and Portuguese, agenda and notes'},
@@ -39,7 +40,8 @@ const agencyTones = ['bg-acacia', 'bg-brand-700', 'bg-un', 'bg-[#c08a3e]', 'bg-i
   </section>
 
   <figure class="container-page mt-12">
-    <Photo name="buffalo" eager sizes="(min-width: 1280px) 76rem, 100vw" class="aspect-[4/3] w-full rounded-[1.75rem] object-cover object-[50%_40%] sm:aspect-[21/8]" />
+    <img src={eventPhotoSrc('20261104-140741')} srcset={eventPhotoSrcSet('20261104-140741')} sizes="(min-width: 1280px) 76rem, 100vw" alt="The Director General of Kenya Wildlife Service presenting to WIRE 2026 participants in the Victoria Ballroom" width="1600" height="1200" fetchpriority="high" class="aspect-[4/3] w-full rounded-[1.75rem] object-cover object-[50%_35%] sm:aspect-[21/8]" />
+    <figcaption class="mt-3 flex justify-between gap-4 text-sm text-muted"><span>Day 2 in the Victoria Ballroom, Nairobi.</span><a href="/2026/gallery">See the gallery</a></figcaption>
   </figure>
 
   <section class="container-page mt-16" aria-labelledby="facts">
