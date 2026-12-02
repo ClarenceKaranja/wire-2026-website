@@ -72,3 +72,23 @@ cd web
 npm install
 npm run build && npx astro preview   # runs the site in Cloudflare's local runtime
 ```
+
+## Redesign preview worker (temporary)
+
+To review the multi-year redesign before go-live, a second worker,
+**wire-redesign-preview**, builds the branch `claude/project-thread-dcmomx`
+(set up 2 December 2026). It is separate from the live worker and never serves
+wireforum.org.
+
+- Link: https://wire-redesign-preview.clarencemkaranja.workers.dev
+- Build command: `sed -i 's/"workers_dev": false/"workers_dev": true/' wrangler.jsonc && WORKERS_CI_BRANCH=preview npm run build`
+  (turns on the workers.dev address for this worker only, and marks every page
+  noindex; the repository's wrangler.jsonc is not changed)
+- Deploy command: `npx wrangler deploy --name wire-redesign-preview`
+- Root directory `web`; build variables NODE_VERSION, PUBLIC_SANITY_PROJECT_ID,
+  PUBLIC_SANITY_DATASET.
+
+Cloudflare may suggest renaming the worker in `web/wrangler.jsonc` to
+`wire-redesign-preview`, or open a pull request that does so. Do not accept it:
+the live worker must stay `wire-2026-website`. Delete the preview worker once the
+redesign is live.
