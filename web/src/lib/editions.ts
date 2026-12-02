@@ -80,6 +80,16 @@ export const WIRE_2026 = {
     {label: 'Prosecutors', pct: 19},
     {label: 'Judges', pct: 2},
   ],
+  // Sector of all participants (final report, section 3). Private sector (1%) is shown with civil society.
+  sectors: [
+    {label: 'Government agencies', pct: 83, color: '#1f8a70'},
+    {label: 'International organizations', pct: 10, color: '#c9892f'},
+    {label: 'Civil society and private sector', pct: 7, color: '#3f78b8'},
+  ],
+  // From the registration list (129 registered participants): gender and first-time attendance.
+  // Replace with final figures if UNODC has them for all 153 participants.
+  gender: {women: 35, men: 65, base: 'registered participants'},
+  firstTime: 70,
   satisfaction: [
     {label: 'Relevance of topics', pct: 95},
     {label: 'Networking opportunities', pct: 95},
