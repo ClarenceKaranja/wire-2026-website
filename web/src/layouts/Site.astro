@@ -18,7 +18,7 @@ const pageTitle = title ? `${title} · WIRE` : 'WIRE · Wildlife Inter-Regional 
 const metaDescription =
   description ?? 'The Wildlife Inter-Regional Enforcement (WIRE) Forum brings law enforcement and criminal justice practitioners together to fight wildlife crime across regions.'
 const canonical = new URL(Astro.url.pathname, Astro.site)
-const CONTACT = 'unodc-wire@un.org'
+import {CONTACT_EMAIL as CONTACT} from '../lib/editions'
 ---
 <!doctype html>
 <html lang="en">
@@ -39,6 +39,14 @@ const CONTACT = 'unodc-wire@un.org'
   </head>
   <body class:list={['flex min-h-screen flex-col', tone === 'savanna' && 'bg-savanna']}>
     <a href="#main" class="sr-only z-50 bg-ink px-4 py-3 font-medium text-white focus:not-sr-only focus:fixed focus:top-2 focus:left-2">Skip to main content</a>
+    {preview && (
+      <div class="bg-ink text-white" role="status">
+        <div class="container-page flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
+          <p><strong>Preview mode.</strong> You are seeing unpublished drafts. Visitors do not see these changes until you publish.</p>
+          <a class="text-white" href={`/api/preview/disable?redirect=${encodeURIComponent(Astro.url.pathname)}`}>Leave preview</a>
+        </div>
+      </div>
+    )}
     <SiteHeader overlay={overlay} edition={edition} />
     <main id="main" class="flex-1" tabindex="-1">
       <slot />

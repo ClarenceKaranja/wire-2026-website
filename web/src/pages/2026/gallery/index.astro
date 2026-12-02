@@ -1,10 +1,10 @@
 ---
-import Base from '../../layouts/Base.astro'
-import PageHeader from '../../components/PageHeader.astro'
-import EmptyState from '../../components/EmptyState.astro'
-import {fetchContent, Q} from '../../lib/content'
-import {imageSrcSet, imageUrl} from '../../lib/image'
-import Icon from '../../components/Icon.astro'
+import Base from '../../../layouts/Base.astro'
+import PageHeader from '../../../components/PageHeader.astro'
+import EmptyState from '../../../components/EmptyState.astro'
+import {fetchContent, Q} from '../../../lib/content'
+import {imageSrcSet, imageUrl} from '../../../lib/image'
+import Icon from '../../../components/Icon.astro'
 
 // Shared Google Drive folder with every photograph from the event.
 const PHOTOS_URL = 'https://drive.google.com/drive/folders/1zhNmNlGlDH6TNXMPb7wPkMtofefcz5r6?usp=sharing'
@@ -35,7 +35,7 @@ const albums = await fetchContent<any[]>(Q.ALBUMS_QUERY, Astro.locals.preview)
       <ul class="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
         {albums.map((a) => (
           <li>
-            <a href={`/gallery/${a.slug}`} class="group block no-underline">
+            <a href={`/2026/gallery/${a.slug}`} class="group block no-underline">
               <div class="overflow-hidden bg-sand">
                 {a.cover?.asset && (
                   <img

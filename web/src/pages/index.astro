@@ -2,7 +2,7 @@
 // wireforum.org: the main WIRE site. Explains WIRE and links to each year's edition.
 import Site from '../layouts/Site.astro'
 import Icon from '../components/Icon.astro'
-import {EDITIONS, editionDates, editionPath, latestHeld, nextEdition, WIRE_2026} from '../lib/editions'
+import {CONTACT_EMAIL, EDITIONS, editionDates, editionPath, latestHeld, nextEdition, WIRE_2026} from '../lib/editions'
 
 const pillars = [
   {title: 'Share what is happening', text: 'Information on ongoing and emerging wildlife trafficking trends, routes and methods, shared between the regions that see them.'},
@@ -101,7 +101,7 @@ const pillars = [
       <img src="/images/wildlife/impala.jpg" alt="" class="absolute inset-y-0 right-0 -z-10 hidden h-full w-1/2 object-cover object-[70%_50%] opacity-40 [mask-image:linear-gradient(to_right,transparent,black_60%)] md:block" />
       <h2 class="max-w-xl text-3xl font-medium tracking-[-0.03em] text-white sm:text-4xl">Contact the WIRE team</h2>
       <p class="mt-4 max-w-lg text-white/80">Questions about WIRE, past reports or taking part in a future edition.</p>
-      <a href="mailto:unodc-wire@un.org" class="glass mt-8 inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium text-ink no-underline hover:text-ink"><Icon name="mail" class="size-4" />unodc-wire@un.org</a>
+      <a href={`mailto:${CONTACT_EMAIL}`} class="glass mt-8 inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium text-ink no-underline hover:text-ink"><Icon name="mail" class="size-4" />{CONTACT_EMAIL}</a>
     </div>
   </section>
 </Site>

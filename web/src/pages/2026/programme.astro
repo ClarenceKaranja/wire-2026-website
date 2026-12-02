@@ -1,12 +1,12 @@
 ---
-import Base from '../layouts/Base.astro'
-import PageHeader from '../components/PageHeader.astro'
-import SessionItem from '../components/SessionItem.astro'
-import EmptyState from '../components/EmptyState.astro'
-import Icon from '../components/Icon.astro'
-import {fetchContent, Q} from '../lib/content'
-import {formatDate, formatDateTime, nairobiToday, TZ_LABEL} from '../lib/time'
-import {downloadUrl, fileLabel, fileSize} from '../lib/format'
+import Base from '../../layouts/Base.astro'
+import PageHeader from '../../components/PageHeader.astro'
+import SessionItem from '../../components/SessionItem.astro'
+import EmptyState from '../../components/EmptyState.astro'
+import Icon from '../../components/Icon.astro'
+import {fetchContent, Q} from '../../lib/content'
+import {formatDate, nairobiToday, TZ_LABEL} from '../../lib/time'
+import {downloadUrl, fileLabel, fileSize} from '../../lib/format'
 
 const preview = Astro.locals.preview
 const data = await fetchContent<any>(Q.PROGRAMME_QUERY, preview)
@@ -18,8 +18,8 @@ const translations: any[] = (data.translations ?? []).filter((t: any) => t.file?
 const today = nairobiToday()
 const defaultDay = days.find((d) => d.date === today)?._id ?? days[0]?._id
 ---
-<Base title="Agenda" description="The four-day agenda of WIRE, 3–6 November 2026, Nairobi.">
-  <PageHeader eyebrow="Agenda" title="The WIRE agenda" lead={page.intro}>
+<Base title="Programme" description="The four-day programme of WIRE 2026, held in Nairobi from 3 to 6 November 2026.">
+  <PageHeader eyebrow="WIRE 2026 · Programme" title="The programme, as held" lead="Four days in Nairobi: two days of plenary sessions and panels, then two days of restricted access meetings between delegations.">
     <div class="mt-6 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
       {agenda?.file?.url && (
         <a href={downloadUrl(agenda.file, agenda.title)} class="btn-primary self-start">
@@ -38,21 +38,15 @@ const defaultDay = days.find((d) => d.date === today)?._id ?? days[0]?._id
       )}
       <p class="inline-flex items-center gap-2 text-sm text-muted"><Icon name="clock" class="size-4" />All times are {TZ_LABEL}.</p>
     </div>
-    {(page.statusNote || data.lastUpdated) && (
-      <p class="mt-5 text-sm text-ink-soft">
-        {page.statusNote && <strong class="font-semibold text-amber-ink">{page.statusNote} </strong>}
-        {data.lastUpdated && <>Last updated <time datetime={data.lastUpdated}>{formatDateTime(data.lastUpdated)}</time> (Nairobi time).</>}
-      </p>
-    )}
   </PageHeader>
 
   <div class="container-page pb-10">
     {days.length === 0 ? (
-      <EmptyState icon="calendar" title="The agenda will be published soon">Please check back, or download the agenda from <a href="/downloads">Downloads</a>.</EmptyState>
+      <EmptyState icon="calendar" title="The agenda will be published soon">Please check back, or download the agenda from <a href="/2026/documents">Documents</a>.</EmptyState>
     ) : (
       <div data-programme data-default-day={defaultDay}>
         <!-- Day tabs (enhanced with JavaScript; without it, all days are listed in full) -->
-        <div class="sticky top-[4.6rem] z-30 -mx-4 border-b border-line bg-paper/95 px-4 backdrop-blur sm:top-[5.1rem] sm:mx-0 sm:px-0">
+        <div class="sticky top-[7.4rem] z-30 -mx-4 border-b border-line bg-paper/90 px-4 backdrop-blur-xl sm:top-[7.4rem] sm:mx-0 sm:px-0">
           <div role="tablist" aria-label="Agenda days" class="flex gap-1 overflow-x-auto" data-tablist hidden>
             {days.map((d) => (
               <button

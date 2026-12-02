@@ -1,0 +1,27 @@
+---
+import Site from '../layouts/Site.astro'
+import Icon from '../components/Icon.astro'
+import {EDITIONS, editionDates, editionPath} from '../lib/editions'
+---
+<Site title="Editions" tone="savanna" description="Every edition of the WIRE Forum, newest first.">
+  <section class="container-page pt-14 sm:pt-20">
+    <p class="text-xs font-medium tracking-[0.16em] text-acacia/80 uppercase">WIRE Forum</p>
+    <h1 class="mt-4 text-[clamp(3rem,9vw,6rem)] leading-[0.95] font-medium tracking-[-0.05em] text-acacia-ink">Editions</h1>
+  </section>
+  <ul class="container-page mt-12 grid gap-6 md:grid-cols-2">
+    {EDITIONS.map((e) => (
+      <li>
+        <a href={editionPath(e)} class="group relative isolate block overflow-hidden rounded-[1.75rem] no-underline shadow-[0_30px_60px_-30px_rgb(20_17_13/0.45)]">
+          <img src={e.image} alt={e.imageAlt} loading="lazy" class="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
+          <div class="glass absolute inset-x-3 bottom-3 rounded-[1.25rem] p-5 sm:inset-x-4 sm:bottom-4 sm:p-6">
+            <p class="text-xs font-medium tracking-[0.14em] text-ink-soft uppercase">{e.status === 'upcoming' ? 'Next edition' : `${e.ordinal} edition · held`}</p>
+            <p class="mt-1.5 text-3xl font-medium tracking-[-0.03em] text-ink">WIRE {e.year} · {e.city}</p>
+            <p class="mt-1 text-sm text-ink-soft">{editionDates(e)}</p>
+            <p class="mt-2 text-sm text-ink-soft">{e.summary}</p>
+            <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-brand-700">{e.status === 'upcoming' ? 'What we know so far' : 'View edition'}<Icon name="arrow" class="size-4 transition-transform group-hover:translate-x-1" /></span>
+          </div>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Site>

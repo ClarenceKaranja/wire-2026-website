@@ -1,0 +1,127 @@
+---
+// WIRE 2026 outcomes: final report, highlights per day, evaluation, next edition.
+// The final report appears automatically once a document with category "Reports"
+// is approved in Sanity (English, French and Portuguese versions side by side).
+import Base from '../../layouts/Base.astro'
+import Icon from '../../components/Icon.astro'
+import {fetchContent, Q} from '../../lib/content'
+import {downloadUrl, fileLabel, fileSize} from '../../lib/format'
+import {nextEdition, WIRE_2026} from '../../lib/editions'
+
+const docs = await fetchContent<any[]>(Q.RESOURCES_QUERY, Astro.locals.preview)
+const LANG_ORDER = ['English', 'French', 'Portuguese']
+const reports = docs
+  .filter((d) => d.category === 'report' && d.status === 'current' && d.file?.url)
+  .sort((a, b) => LANG_ORDER.indexOf(a.language ?? 'English') - LANG_ORDER.indexOf(b.language ?? 'English'))
+const LANG_LABEL: Record<string, string> = {English: 'English', French: 'Français', Portuguese: 'Português'}
+
+const days = [
+  {label: 'Day 1', title: 'International and multi-agency cooperation; trends and threats', text: 'Opening remarks from UNODC, the European Union, the Attorney General of Sri Lanka and the Director of Public Prosecutions of Kenya. Panels on emerging threats, from ivory and rhino horn towards live animals, timber, succulents and bushmeat; national task force models; Africa-Asia cooperation on rhino horn trafficking; and the launch of UNODC’s study on gender dynamics in the illegal wildlife trade.'},
+  {label: 'Day 2', title: 'Private sector engagement and financial crime', text: 'How private-sector data and technology can help uncover criminal networks, and what makes prosecutions succeed: inter-agency cooperation, forensic evidence, trained investigators and prosecutors, an informed judiciary and international cooperation. The day closed with a visit to Kenya Wildlife Service headquarters and Nairobi National Park.'},
+  {label: 'Day 3', title: 'Restricted access meetings and partnerships', text: 'Bilateral and multilateral restricted access meetings on ongoing cases, mutual legal assistance requests and follow-up on seizures. In parallel, United for Wildlife hosted side events on detecting illegal shark fins in trade and on scent detection.'},
+  {label: 'Day 4', title: 'Restricted access meetings and forward planning', text: 'The remaining meetings turned informal connections into concrete follow-up actions. At the closing session, Hong Kong Customs announced it will host WIRE 2027.'},
+]
+const valued = [
+  {pct: 75, text: 'Bilateral and multilateral coordination meetings'},
+  {pct: 46, text: 'Building professional networks and relationships'},
+  {pct: 45, text: 'Learning how other countries and regions fight wildlife crime'},
+  {pct: 31, text: 'Seeing new innovations and technologies'},
+]
+const suggestions = [
+  'More time for bilateral and restricted meetings, for example 40 to 45 minute slots, or an extra day.',
+  'Shorter panel presentations, with more time for questions and discussion.',
+  'Meeting requests, topics and delegate details shared before the forum.',
+  'Earlier logistics and travel information, especially for non-sponsored participants.',
+  'Wider participation from prosecutors, the judiciary and financial intelligence units.',
+  'Future topics: financial investigations, cryptocurrency, online trafficking, AI and forensics, timber and marine wildlife crime.',
+]
+---
+<Base title="Outcomes" description="What WIRE 2026 produced: the final report, highlights from each day, the participant evaluation and the next edition.">
+  <section class="container-page pt-14 sm:pt-20">
+    <p class="eyebrow">WIRE 2026 · Outcomes</p>
+    <h1 class="mt-4 max-w-4xl text-[clamp(2.75rem,8vw,5.5rem)] leading-[0.96] font-medium tracking-[-0.045em]">It takes a network to defeat a network</h1>
+    <p class="mt-6 max-w-3xl text-xl leading-snug text-ink-soft">
+      Delegations left Nairobi committed to sustaining the partnerships formed there, following up on the cases they discussed, and engaging more with non-traditional partners.
+    </p>
+  </section>
+
+  <section class="container-page mt-14" aria-labelledby="report">
+    <div class="rounded-[1.75rem] bg-sand p-6 sm:p-10">
+      <h2 id="report" class="text-3xl font-medium tracking-[-0.03em]">Final report</h2>
+      {reports.length > 0 ? (
+        <>
+          <p class="mt-2 max-w-2xl text-ink-soft">Proceedings, highlights, outcomes and recommendations of WIRE 2026.</p>
+          <ul class="mt-6 flex flex-wrap gap-3">
+            {reports.map((r) => (
+              <li>
+                <a href={downloadUrl(r.file, r.title)} class="btn-primary rounded-full" hreflang={r.language === 'French' ? 'fr' : r.language === 'Portuguese' ? 'pt' : 'en'}>
+                  <Icon name="download" class="size-4" />{LANG_LABEL[r.language ?? 'English'] ?? r.title}
+                  <span class="font-normal opacity-85">{fileLabel(r.file.extension)}, {fileSize(r.file.size)}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : (
+        <p class="mt-2 max-w-2xl text-ink-soft">The final report will be published here in English, French and Portuguese once it is approved.</p>
+      )}
+      <p class="mt-6 text-sm"><a href="/2026/gender-survey">Gender survey results</a> · <a href="/2026/documents">All documents</a></p>
+    </div>
+  </section>
+
+  <section class="container-page mt-24" aria-labelledby="days">
+    <h2 id="days" class="text-4xl font-medium tracking-[-0.03em] sm:text-5xl">Four days in Nairobi</h2>
+    <ol class="mt-10 grid gap-4 md:grid-cols-2">
+      {days.map((d) => (
+        <li class="rounded-[1.5rem] border border-line p-6 sm:p-8">
+          <p class="eyebrow">{d.label}</p>
+          <h3 class="mt-2 text-xl font-medium">{d.title}</h3>
+          <p class="mt-3 text-ink-soft">{d.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="container-page mt-24" aria-labelledby="eval">
+    <p class="eyebrow">Evaluation · 102 responses from 40 countries and territories</p>
+    <h2 id="eval" class="mt-3 text-4xl font-medium tracking-[-0.03em] sm:text-5xl">What participants valued</h2>
+    <div class="mt-10 grid gap-14 lg:grid-cols-2">
+      <div>
+        <ul class="space-y-6">
+          {valued.map((v) => (
+            <li>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-lg">{v.text}</span><span class="text-2xl font-light tabular-nums">{v.pct}%</span></div>
+              <span class="mt-2 block h-3 rounded-full bg-line"><span class="block h-3 rounded-full bg-acacia" style={`width:${v.pct}%`}></span></span>
+            </li>
+          ))}
+        </ul>
+        <ul class="mt-12 grid grid-cols-3 gap-4">
+          {WIRE_2026.headline.slice(0, 2).map((h) => (
+            <li class="col-span-3 rounded-[1.25rem] bg-sand p-5 sm:col-span-1 sm:[&:first-child]:col-span-1"><span class="block text-4xl font-light">{h.value}%</span><span class="mt-1 block text-sm text-ink-soft">{h.label}</span></li>
+          ))}
+          <li class="col-span-3 rounded-[1.25rem] bg-sand p-5 sm:col-span-1"><span class="block text-4xl font-light">95%</span><span class="mt-1 block text-sm text-ink-soft">satisfied with the relevance of topics and with networking</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-xl font-medium">Suggestions for future editions</h3>
+        <ul class="mt-5 divide-y divide-line border-y border-line">
+          {suggestions.map((s) => <li class="flex gap-3 py-4"><Icon name="check" class="mt-1 size-4 shrink-0 text-acacia" /><span>{s}</span></li>)}
+        </ul>
+        <p class="mt-6"><a href="/2026#said">See all satisfaction ratings</a></p>
+      </div>
+    </div>
+  </section>
+
+  {nextEdition && (
+    <section class="container-page mt-24">
+      <a href={`/${nextEdition.year}`} class="group relative isolate flex min-h-72 items-end overflow-hidden rounded-[1.75rem] p-4 no-underline sm:p-6">
+        <img src={nextEdition.image} alt="" class="absolute inset-0 -z-10 size-full object-cover" loading="lazy" />
+        <div class="glass rounded-[1.25rem] p-5 sm:p-6">
+          <p class="text-xs font-medium tracking-[0.14em] text-ink-soft uppercase">Next edition</p>
+          <p class="mt-1.5 text-3xl font-medium tracking-[-0.03em] text-ink">WIRE {nextEdition.year} · {nextEdition.city}</p>
+          <p class="mt-1 text-sm text-ink-soft">{nextEdition.host}. Dates to be announced.</p>
+        </div>
+      </a>
+    </section>
+  )}
+</Base>
