@@ -6,11 +6,12 @@ import EmptyState from '../../components/EmptyState.astro'
 import Icon from '../../components/Icon.astro'
 import {fetchContent, Q} from '../../lib/content'
 import {RESOURCE_CATEGORY_LABELS} from '../../lib/format'
+import {FINAL_REPORT} from '../../lib/final-report'
 
-// Logistics notes only mattered before the event, so they are left out here (they stay in Sanity).
-const docs = (await fetchContent<any[]>(Q.RESOURCES_QUERY, Astro.locals.preview)).filter((d) => d.category !== 'logistics')
+// Logistics notes only mattered before the event, and archived versions are no longer shown,
+// so both are left out here (they stay in Sanity). The final report is a static file (lib/final-report.ts).
+const docs = (await fetchContent<any[]>(Q.RESOURCES_QUERY, Astro.locals.preview)).filter((d) => d.category !== 'logistics' && d.category !== 'report')
 const current = docs.filter((d) => d.status === 'current')
-const archived = docs.filter((d) => d.status === 'archived')
 const featured = current.filter((d) => d.featured)
 const rest = current.filter((d) => !d.featured)
 const order = Object.keys(RESOURCE_CATEGORY_LABELS)
@@ -28,12 +29,17 @@ const groups = order
     <section aria-labelledby="after-wire" class="mb-12">
       <h2 id="after-wire" class="text-xl font-semibold">After WIRE</h2>
       <ul class="mt-2 divide-y divide-line border-y border-line">
-        {!docs.some((d) => d.category === 'report' && d.status === 'current') && (
-          <li class="py-5">
-            <h3 class="text-lg font-medium leading-snug tracking-tight">Final report</h3>
-            <p class="mt-1 text-[0.95rem] text-ink-soft">Will be published here in English, French and Portuguese once approved.</p>
-          </li>
-        )}
+        <li class="flex flex-col gap-3 py-5 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
+          <div>
+            <h3 class="text-lg font-medium leading-snug tracking-tight">Final report of WIRE 2026</h3>
+            <p class="mt-1 max-w-2xl text-[0.95rem] text-ink-soft">Proceedings, highlights, outcomes and recommendations, with the agenda and gender survey summary as annexes. <a href="/2026/outcomes">Outcomes</a></p>
+          </div>
+          <ul class="flex shrink-0 flex-wrap gap-2 self-start">
+            {FINAL_REPORT.map((r) => (
+              <li><a href={r.href} hreflang={r.lang} data-astro-prefetch="false" class="btn-secondary py-2.5" download><Icon name="download" class="size-4" />{r.label}<span class="font-normal opacity-70">PDF, {r.size}</span></a></li>
+            ))}
+          </ul>
+        </li>
         <li class="flex flex-col gap-3 py-5 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
           <div>
             <h3 class="text-lg font-medium leading-snug tracking-tight">Gender survey results: roles of women and gender dynamics in wildlife and forest crime</h3>
@@ -43,7 +49,7 @@ const groups = order
         </li>
       </ul>
     </section>
-    {current.length === 0 && archived.length === 0 ? (
+    {current.length === 0 ? (
       <EmptyState icon="file" title="No documents have been published yet">Agendas, information notes and presentations will appear here as soon as they are approved for release.</EmptyState>
     ) : (
       <>
@@ -65,17 +71,6 @@ const groups = order
             <ul class="mt-2 divide-y divide-line border-y border-line">{g.items.map((d) => <DocumentItem doc={d} />)}</ul>
           </section>
         ))}
-        {current.length === 0 && <p class="text-ink-soft">There are no current documents. Earlier documents are listed below.</p>}
-        {archived.length > 0 && (
-          <details class="group mt-14 border border-line bg-white px-5">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-display font-medium [&::-webkit-details-marker]:hidden">
-              Earlier versions and archive ({archived.length})
-              <Icon name="chevronDown" class="size-5 text-brand-800 transition-transform group-open:rotate-180" />
-            </summary>
-            <p class="text-sm text-muted">These documents have been replaced or are kept for reference only.</p>
-            <ul class="divide-y divide-line">{archived.map((d) => <DocumentItem doc={d} showCategory />)}</ul>
-          </details>
-        )}
       </>
     )}
   </div>
