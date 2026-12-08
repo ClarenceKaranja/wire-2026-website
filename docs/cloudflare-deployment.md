@@ -59,6 +59,19 @@ Do this only once the Cloudflare site is live on its domain:
 
 Netlify then stops building the website. It publishes a single redirect rule, so every `wire2026.netlify.app/...` link goes permanently (301) to the same page on the new domain. Keep the Netlify site, because deleting it would break the old links. To undo, delete `NEW_SITE_URL` and redeploy.
 
+## Security headers
+
+Every page is sent with `Strict-Transport-Security` (HTTPS only, 180 days, no subdomains, no preload)
+and a `Content-Security-Policy` that lists where pages may load things from. The policy is set in two
+places that must match: `web/public/_headers` (pre-built pages and files) and `web/src/middleware.ts`
+(pages the worker renders). It allows the site itself, Cloudflare Web Analytics
+(static.cloudflareinsights.com), Sanity files (cdn.sanity.io) and the YouTube video on /2027
+(youtube-nocookie.com). If you add something from another website (a new video host, a map, a form
+service), add its address to both files, or browsers will block it. The content editor (/studio) and
+PDFs keep the older, shorter policy.
+
+To turn HSTS off quickly, change it to `max-age=0` in both files and deploy.
+
 ## Costs and limits
 
 - Workers **Free** plan: 100,000 requests a day, and a limit on processing time per request (CPU time). If pages start failing with "exceeded CPU" errors under load, the Workers Paid plan (about USD 5 a month) removes the problem. Check current pricing.
