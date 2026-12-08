@@ -8,6 +8,7 @@ import EditionCard from '../components/EditionCard.astro'
 import GlanceCharts from '../components/GlanceCharts.astro'
 import {CONTACT_EMAIL, EDITIONS, editionPath, latestHeld, nextEdition} from '../lib/editions'
 import {PHOTOS, photoSrcSet, type PhotoName} from '../lib/photos'
+import {FINAL_REPORT} from '../lib/final-report'
 
 const slides: {name: PhotoName; position: string}[] = [
   {name: 'elephants', position: 'object-[50%_45%]'},
@@ -25,7 +26,7 @@ const quick = [
   {href: `/${y}/presentations`, icon: 'video', title: 'Presentations', text: 'Slides shared by speakers, as PDF.'},
   {href: `/${y}/gender-survey`, icon: 'users', title: 'Gender survey results', text: 'What 106 practitioners told us about gender and wildlife crime.'},
   {href: `/${y}/gallery`, icon: 'image', title: 'Photos', text: 'Moments from the forum in Nairobi.'},
-  {href: `/${y}/documents`, icon: 'download', title: 'Documents', text: 'Concept note, agenda and other papers.'},
+  {href: `/${y}/documents`, icon: 'download', title: 'Documents', text: 'Final report, agenda and other papers.'},
 ] as const
 const pillars = [
   {title: 'Share what is happening', text: 'Information on ongoing and emerging wildlife trafficking trends, routes and methods, shared between the regions that see them.'},
@@ -94,6 +95,24 @@ const pillars = [
 
   <section class="container-page relative z-10 -mt-20 sm:-mt-28" aria-labelledby="find">
     <div class="rounded-[2rem] bg-mint/90 p-5 shadow-[0_40px_80px_-40px_rgb(11_38_32/0.45)] ring-1 ring-forest/8 backdrop-blur-xl sm:p-8">
+    <aside aria-labelledby="latest-update" class="mb-8 flex flex-col gap-5 rounded-[1.25rem] bg-forest p-5 text-white sm:p-6 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
+      <div class="flex items-start gap-4">
+        <span class="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand-200 text-forest"><Icon name="file" class="size-5" /></span>
+        <div>
+          <p class="flex flex-wrap items-center gap-2 text-xs font-medium tracking-[0.12em] text-white/75 uppercase">
+            <span class="rounded-full bg-brand-200 px-2 py-0.5 text-[0.7rem] font-semibold tracking-[0.08em] text-forest">New</span>
+            <time datetime="2026-12-08">8 December 2026</time>
+          </p>
+          <h2 id="latest-update" class="mt-2 text-xl font-medium tracking-[-0.02em] text-white sm:text-2xl">The WIRE {y} final report is out</h2>
+          <p class="mt-1 max-w-xl text-sm text-white/80">Proceedings, outcomes and recommendations from Nairobi, in English, French and Portuguese. <a href={`/${y}/outcomes`} class="text-white underline decoration-white/50 hover:decoration-white">Read the outcomes</a></p>
+        </div>
+      </div>
+      <ul class="flex shrink-0 flex-wrap gap-2" aria-label="Download the final report">
+        {FINAL_REPORT.map((r) => (
+          <li><a href={r.href} hreflang={r.lang} data-astro-prefetch="false" download class="glass inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium text-ink no-underline hover:text-ink"><Icon name="download" class="size-4" />{r.label}</a></li>
+        ))}
+      </ul>
+    </aside>
     <div class="flex flex-wrap items-end justify-between gap-4">
       <div>
         <p class="eyebrow">WIRE {y} · {latestHeld.city}</p>
