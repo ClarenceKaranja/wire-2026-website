@@ -1,20 +1,12 @@
 ---
 // WIRE 2026 outcomes: final report, highlights per day, evaluation, next edition.
-// The final report appears automatically once a document with category "Reports"
-// is approved in Sanity (English, French and Portuguese versions side by side).
+// The final report files are listed in lib/final-report.ts.
 import Base from '../../layouts/Base.astro'
 import Icon from '../../components/Icon.astro'
 import EditionCard from '../../components/EditionCard.astro'
-import {fetchContent, Q} from '../../lib/content'
-import {downloadUrl, fileLabel, fileSize} from '../../lib/format'
+import {FINAL_REPORT} from '../../lib/final-report'
 import {nextEdition, WIRE_2026} from '../../lib/editions'
 
-const docs = await fetchContent<any[]>(Q.RESOURCES_QUERY, Astro.locals.preview)
-const LANG_ORDER = ['English', 'French', 'Portuguese']
-const reports = docs
-  .filter((d) => d.category === 'report' && d.status === 'current' && d.file?.url)
-  .sort((a, b) => LANG_ORDER.indexOf(a.language ?? 'English') - LANG_ORDER.indexOf(b.language ?? 'English'))
-const LANG_LABEL: Record<string, string> = {English: 'English', French: 'Français', Portuguese: 'Português'}
 
 const days = [
   {label: 'Day 1', title: 'International and multi-agency cooperation; trends and threats', text: 'Opening remarks from UNODC, the European Union, the Attorney General of Sri Lanka and the Director of Public Prosecutions of Kenya. Panels on emerging threats, from ivory and rhino horn towards live animals, timber, succulents and bushmeat; national task force models; Africa-Asia cooperation on rhino horn trafficking; and the launch of UNODC’s study on gender dynamics in the illegal wildlife trade.'},
@@ -49,23 +41,17 @@ const suggestions = [
   <section class="container-page mt-14" aria-labelledby="report">
     <div class="rounded-[1.75rem] bg-sand p-6 sm:p-10">
       <h2 id="report" class="text-3xl font-medium tracking-[-0.03em]">Final report</h2>
-      {reports.length > 0 ? (
-        <>
-          <p class="mt-2 max-w-2xl text-ink-soft">Proceedings, highlights, outcomes and recommendations of WIRE 2026.</p>
-          <ul class="mt-6 flex flex-wrap gap-3">
-            {reports.map((r) => (
-              <li>
-                <a href={downloadUrl(r.file, r.title)} class="btn-primary rounded-full" hreflang={r.language === 'French' ? 'fr' : r.language === 'Portuguese' ? 'pt' : 'en'}>
-                  <Icon name="download" class="size-4" />{LANG_LABEL[r.language ?? 'English'] ?? r.title}
-                  <span class="font-normal opacity-85">{fileLabel(r.file.extension)}, {fileSize(r.file.size)}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </>
-      ) : (
-        <p class="mt-2 max-w-2xl text-ink-soft">The final report will be published here in English, French and Portuguese once it is approved.</p>
-      )}
+      <p class="mt-2 max-w-2xl text-ink-soft">Proceedings, highlights, outcomes and recommendations of WIRE 2026, in English, French and Portuguese.</p>
+      <ul class="mt-6 flex flex-wrap gap-3">
+        {FINAL_REPORT.map((r) => (
+          <li>
+            <a href={r.href} data-astro-prefetch="false" class="btn-primary rounded-full" hreflang={r.lang} download>
+              <Icon name="download" class="size-4" />{r.label}
+              <span class="font-normal opacity-85">PDF, {r.size}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
       <p class="mt-6 text-sm"><a href="/2026/gender-survey">Gender survey results</a> · <a href="/2026/documents">All documents</a></p>
     </div>
   </section>
