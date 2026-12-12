@@ -6,8 +6,11 @@
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],
   "observability": {"enabled": true},
-  // The site is only public at https://wireforum.org. Keep the free
-  // *.workers.dev addresses switched off, or every deploy would turn them back on.
-  "workers_dev": false,
+  // The site's home is https://wireforum.org. The free address
+  // https://wire-2026-website.clarencemkaranja.workers.dev is also on (2026-12-02) as a
+  // stand-in link for UN colleagues whose office web filter still blocks the new domain.
+  // Every page's canonical link points to wireforum.org, so search engines index only that.
+  // Set this back to false once wireforum.org opens on UN networks.
+  "workers_dev": true,
   "preview_urls": false
 }
