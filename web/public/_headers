@@ -1,9 +1,16 @@
 # Headers for files served straight from Cloudflare's static assets (pre-built pages,
-# images, documents). Pages rendered by the worker get the same security headers in src/middleware.ts.
+# images, documents). Pages rendered by the worker get the same security headers in src/middleware.ts:
+# keep the two in step.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+  Strict-Transport-Security: max-age=15552000
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://cdn.sanity.io; font-src 'self' data:; media-src 'self' https://cdn.sanity.io; connect-src 'self' https://cloudflareinsights.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; manifest-src 'self'; form-action 'self'; frame-ancestors 'self' https://*.sanity.studio; base-uri 'self'; object-src 'none'
+
+# The content editor (Sanity Studio) keeps the shorter policy (see src/middleware.ts).
+/studio/*
+  ! Content-Security-Policy
   Content-Security-Policy: frame-ancestors 'self' https://*.sanity.studio; base-uri 'self'; object-src 'none'
 
 /_astro/*
@@ -12,7 +19,10 @@
 /images/*
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
 
+# Documents (PDFs) keep the shorter policy too, so every browser's PDF viewer works as before.
 /documents/*
+  ! Content-Security-Policy
+  Content-Security-Policy: frame-ancestors 'self' https://*.sanity.studio; base-uri 'self'; object-src 'none'
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
 /favicon.svg

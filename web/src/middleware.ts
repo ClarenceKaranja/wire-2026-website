@@ -4,6 +4,39 @@ import {isValidPreviewToken, PREVIEW_COOKIE} from './lib/preview.server'
 
 const frameAncestors = ["'self'", 'https://*.sanity.studio', PUBLIC_SANITY_STUDIO_URL].filter(Boolean).join(' ')
 
+// Content-Security-Policy: where pages may load scripts, images, frames and so on from.
+// Keep this in step with public/_headers (pre-built pages get their headers from there).
+// - Inline scripts and style="" attributes are allowed: Astro inlines small scripts and the
+//   charts/hero use inline styles. Scripts from other websites are still blocked.
+// - static.cloudflareinsights.com: Cloudflare Web Analytics, which Cloudflare adds to every page.
+// - cdn.sanity.io: pictures and files uploaded in Sanity.
+// - youtube-nocookie.com: the WIRE 2027 invitation video on /2027.
+// The content editor (/studio) and files that are not web pages (PDFs, sitemap) keep the
+// shorter policy below: Sanity Studio talks to many Sanity addresses and manages its own
+// security, and PDFs should open in every browser's viewer exactly as before.
+const SITE_CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https://cdn.sanity.io",
+  "font-src 'self' data:",
+  "media-src 'self' https://cdn.sanity.io",
+  "connect-src 'self' https://cloudflareinsights.com",
+  'frame-src https://www.youtube-nocookie.com https://www.youtube.com',
+  "worker-src 'self' blob:",
+  "manifest-src 'self'",
+  "form-action 'self'",
+  `frame-ancestors ${frameAncestors}`,
+  "base-uri 'self'",
+  "object-src 'none'",
+].join('; ')
+const BASIC_CSP = `frame-ancestors ${frameAncestors}; base-uri 'self'; object-src 'none'`
+const isStudio = (pathname: string) => pathname === '/studio' || pathname.startsWith('/studio/')
+
+// Tell browsers to always use https:// for wireforum.org (180 days). Not for subdomains
+// and not on the browsers' preload list, so it is easy to undo by removing this line.
+const HSTS = 'max-age=15552000'
+
 // Old addresses from the single-event site (December 2026: the site became
 // wireforum.org with one section per year). Links already sent out keep working.
 // Keys are the first part of the old path; see also `redirects` in astro.config.mjs.
@@ -40,7 +73,10 @@ export const onRequest = defineMiddleware(async (context, next) => {
   headers.set('Referrer-Policy', 'strict-origin-when-cross-origin')
   headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), interest-cohort=()')
   // Only the site itself and Sanity Studio (for editor previews) may show the site in a frame.
-  headers.set('Content-Security-Policy', `frame-ancestors ${frameAncestors}; base-uri 'self'; object-src 'none'`)
+  const isPage = (headers.get('Content-Type') ?? 'text/html').startsWith('text/html')
+  headers.set('Content-Security-Policy', isPage && !isStudio(context.url.pathname) ? SITE_CSP : BASIC_CSP)
+  // Browsers ignore this header on plain http:// (local development).
+  headers.set('Strict-Transport-Security', HSTS)
 
   if (__NOINDEX__) headers.set('X-Robots-Tag', 'noindex, nofollow')
 
